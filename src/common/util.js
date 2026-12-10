@@ -4,7 +4,7 @@
  * generate random numbers 1<=rnd(N)<=N
  */
 function rnd(value) {
-  return Math.floor(Math.random() * value + 1);
+  return Math.floor(laRNG() * value + 1);
 }
 
 
@@ -13,7 +13,84 @@ function rnd(value) {
  * generate random numbers 0<=rund(N)<=N-1
  */
 function rund(value) {
-  return Math.floor(Math.random() * value);
+  return Math.floor(laRNG() * value);
+}
+
+
+
+/*
+ * laRNG() - random number generator to be used by rnd() and rund()
+ * usually set to splitmix32(seed) where seed is a 32-bit integer
+ * defaults to Math.random()
+*/
+let laRNG = function() { console.error(`RNG not initialized`); console.trace(); return Math.random(); };
+
+
+
+/*
+ * computeSeed() - generate a seed for the game
+ */
+function computeSeed(depth = null) {
+  let seedString;
+  if (GOTW) {
+    const dateIn = new Date();
+    const yearNum = getISOYear(dateIn);
+    const weekNum = getISOWeek(dateIn);
+    seedString = `${yearNum},${weekNum},${GAMENAME}`;
+  } else {
+    seedString = gameID;
+  }
+  if (depth !== null) {
+    seedString += `,${depth}`;
+  }
+  const newSeed = stringToSeed(seedString);
+  debug(`rng: "${seedString}" => ${newSeed}`);
+  return newSeed;
+}
+
+
+
+/*
+ * stringToSeed() - convert a string to a 32-bit integer seed
+ * (FNV-1a hash)
+ */
+function stringToSeed(str) {
+  let hash = 0x811c9dc5;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) {
+    hash ^= s.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+
+
+/*
+ * setSeed(seed) - create a new RNG based on the given seed, and use it for rnd() and rund()
+ */
+function setSeed(seed) {
+  laRNG = splitmix32(seed);
+}
+
+
+
+// using stackoverflow in 2026 is so quaint!
+// https://stackoverflow.com/questions/521295/seeding-the-random-number-generator-in-javascript
+/*
+ * splitmix32(seed) - create a new RNG based on the given seed
+ * returns a function that generates random numbers between 0 and 1
+ */
+function splitmix32(seed) {
+  return function() {
+    seed |= 0;
+    seed = seed + 0x9e3779b9 | 0;
+    let t = seed ^ seed >>> 16;
+    t = Math.imul(t, 0x21f0aaad);
+    t = t ^ t >>> 15;
+    t = Math.imul(t, 0x735a2d97);
+    return ((t = t ^ t >>> 15) >>> 0) / 4294967296;
+  }
 }
 
 
@@ -292,7 +369,7 @@ function clearBlinkingCursor() {
 
 /*
 
-NEW EXPERIMENTAL TEXT INPUT METHODS 
+NEW EXPERIMENTAL TEXT INPUT METHODS
 BEGIN
 
 */
@@ -332,7 +409,7 @@ async function getTextInputNEW(maxLength = MAX_INPUT_LENGTH) {
 
 /*
 
-NEW EXPERIMENTAL TEXT INPUT METHODS 
+NEW EXPERIMENTAL TEXT INPUT METHODS
 END
 
 */
@@ -484,7 +561,7 @@ function initWorkers() {
       rollCompressionWorker.onmessage = rollCompressionCallback;
       buildPatchWorker = new Worker('workers/patchWorker.js');
       buildPatchWorker.onmessage = buildPatchCallback;
-    }    
+    }
   } catch (error) {
   } finally {
     initializedWorkers = true;
@@ -676,10 +753,10 @@ async function loadFonts() {
 
 /**
  * Uses canvas.measureText to compute and return the width of the given text of given font in pixels.
- * 
+ *
  * @param {String} text The text to be rendered.
  * @param {String} font The css font descriptor that text is to be rendered with (e.g. "bold 14px verdana").
- * 
+ *
  * @see https://stackoverflow.com/questions/118241/calculate-text-width-with-javascript/21015393#21015393
  */
 function getTextWidth(text, font, bold) {
@@ -749,7 +826,7 @@ function isMobile() {
 
   // touchpoints method
   // also catches touchscreen laptops - do not use
-  // (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0)) 
+  // (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0))
 
   // window orientation method
   // deprecated, but detects iPads on safari and firefox
@@ -766,7 +843,7 @@ function isMobile() {
   }
 
   // not supported in firefox yet!
-  // navigator.userAgentData.mobile 
+  // navigator.userAgentData.mobile
 
   mobileString = `ua:${uaMobile} or:${orMobile} mq:${mqMobile}`;
 
@@ -787,7 +864,7 @@ function isVertical() {
 
 function isPhone() {
   // reference: https://www.ios-resolution.com/
-  
+
   // heuristic: ipads are all 768x1024 or higher, phones are all 428x926 or lower
   // return isMobile() && window.screen.height < 1024 && window.screen.width < 1024;
   if (isMobile() && getViewportWidth() < 1024 && getViewportHeight() < 1024) return true;
@@ -798,7 +875,7 @@ function isPhone() {
   // window.screen flips in the emulator, but not on device, so i don't know what to trust for non-apple devices
   const aspectRatio = getViewportHeight() / getViewportWidth();
   if (isMobile() && (aspectRatio > ratio || aspectRatio < 1 / ratio)) return true;
-  
+
   return false;
 }
 
@@ -808,12 +885,12 @@ function isTablet() {
 
 function isLocal() {
   // it's ok to not consider the '' case as local because isFile() will
-  // handle it where we need it (mostly enabling rollbar), and isLocal() 
-  // is used to decide when to enable debug mode, which i don't want 
+  // handle it where we need it (mostly enabling rollbar), and isLocal()
+  // is used to decide when to enable debug mode, which i don't want
   // people seeing when they use larn_local.html from a file
 
-  return location.hostname === 'localhost'; 
-  // return location.hostname === 'localhost' || location.hostname === ''; 
+  return location.hostname === 'localhost';
+  // return location.hostname === 'localhost' || location.hostname === '';
 }
 
 function isAlphaSite() {

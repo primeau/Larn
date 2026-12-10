@@ -2,7 +2,7 @@
 
 var ULARN = false; // are we playing LARN or ULARN?
 var GOTW = false; // game of the week
-var NONAP = false; 
+var NONAP = false;
 
 var DEBUG_STATS = false;
 var DEBUG_OUTPUT = false;
@@ -52,10 +52,14 @@ async function play() {
   GOTW = PARAMS.gotw == `true`;
   amiga_mode = PARAMS.mode == `amiga`;
 
+  setGameConfig();
+
+  setSeed(computeSeed());
+
   const tmpID = Math.random().toString(36).substring(2, 7)
   playerID = localStorageGetObject('playerID', tmpID);
   localStorageSetObject('playerID', playerID);
-  
+
   logname = localStorageGetObject('logname', logname);
 
   loadPreferences();
@@ -67,14 +71,12 @@ async function play() {
   }
   if (GOTW) overridePref('no_intro', false); // game-of-the-week always shows intro
 
-  setGameConfig();
-
   document.title = GAMENAME;
 
   initHelpPages();
 
   initStoreInventory();
-  
+
   await loadFonts();
 
   setMode(amiga_mode, getPref('retro_mode'), getPref('original_objects'));
@@ -86,8 +88,8 @@ async function play() {
   updateRB();
 
   // do_fail_now();
-  
-  if (document.getElementById('FAIL')) 
+
+  if (document.getElementById('FAIL'))
     document.getElementById('FAIL').classList.remove('failed');
   document.getElementById('LARN').classList.add('loaded');
 }
@@ -137,10 +139,10 @@ function initKeyBindings() {
   Mousetrap.bind(':', mousetrap); // examine
   Mousetrap.bind('!', mousetrap); // keyboard hints
   Mousetrap.bind('@', mousetrap); // auto-pickup
-  // Mousetrap.bind('#', mousetrap); // inventory 
+  // Mousetrap.bind('#', mousetrap); // inventory
   Mousetrap.bind('?', mousetrap); // help
   Mousetrap.bind('_', mousetrap); // password
-  Mousetrap.bind('-', mousetrap); // disarm 
+  Mousetrap.bind('-', mousetrap); // disarm
   Mousetrap.bind('+', mousetrap); // load games via password
   Mousetrap.bind('±', mousetrap);
   // Mousetrap.bind('alt+enter', toggleFullscreen); // fullscreen toggle
@@ -207,7 +209,7 @@ function reportBug() {
 [Thanks for reporting a bug, please add as much info as you can here]
 
 ---- Other useful info ----:
-version:${VERSION} 
+version:${VERSION}
 build:${BUILD}
 name:${logname}
 playerID:${playerID}
@@ -215,7 +217,7 @@ gameID:${gameID}
 cookies:${navigator.cookieEnabled}
 host:${location.hostname}
 params:${JSON.stringify(loadURLParameters())}
-mobile:${isMobile()} 
+mobile:${isMobile()}
 mobileString: ${mobileString}
 phone:${isPhone()}
 screen dimensions:${window.screen.width},${window.screen.height}

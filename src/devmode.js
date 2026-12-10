@@ -10,6 +10,9 @@ function enableDevmode() {
 
     console.error("DEVMODE IN USE");
 
+    gameID = `devmode002`;
+    setSeed(computeSeed());
+
     ENABLE_RECORDING = false;
     ENABLE_RECORDING_REALTIME = false;
 
@@ -28,6 +31,8 @@ function enableDevmode() {
 
     wizardmode(`pvnert(x)`);
 
+    lastSpellCast = `vpr`;
+
     // var startShield = createObject(OSHIELD);
     // take(startShield);
     // player.SHIELD = startShield;
@@ -42,22 +47,12 @@ function enableDevmode() {
 
     // learnSpell(`cld`);
 
-    take(createObject(OSCROLL, 23));
-    take(createObject(OSCROLL, 22));
-    take(createObject(OSCROLL, 22));
-    take(createObject(OSCROLL, 22));
-    take(createObject(OSCROLL, 22));
-    take(createObject(OSCROLL, 22));
-    take(createObject(OPOTION, 18));
-    take(createObject(OPOTION, 18));
-    take(createObject(OPOTION, 18));
-    take(createObject(OPOTION, 18));
     // take(createObject(OPOTION, 21));
     // take(createObject(OCOOKIE));
 
     // take(createObject(OSPHTALISMAN));
     // take(createObject(OLIFEPRESERVER));
-    // take(createObject(OLARNEYE));
+    take(createObject(OLARNEYE));
     // take(createObject(ONOTHEFT));
     // gtime = 40001;
     player.GOLD = 250000;
@@ -80,6 +75,8 @@ function enableDevmode() {
     }
 
     // createmonster(NYMPH);
+    // createmonster(OSEQUIP);
+    // createmonster(INVISIBLESTALKER);
     // for (let index = 1; index < monsterlist.length; index++) {
     //     createmonster(index, 1+index, 2);
     // }
@@ -90,5 +87,3 @@ function enableDevmode() {
     // gtime = 50001; // out of time
 
 }
-
-

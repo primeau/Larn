@@ -41,6 +41,10 @@ function newcavelevel(depth) {
     return;
   }
 
+  // reset the seed so that the same level is generated each time
+  // important for GOTW, but fine to leave for regular games
+  setSeed(computeSeed(depth));
+
   initNewLevel(depth);
   makemaze(depth);
 
@@ -353,7 +357,7 @@ function troom(lv, xsize, ysize, tx, ty, glyph) {
     for (i = 0, j = rnd(rndcount); i <= j; i++) {
       setItem(tmpx, tmpy, createRandomItem(lv + 2), SCATTER);
       if (rnd(101) < 8) // chance of another item
-        setItem(tmpx, tmpy, createRandomItem(lv + 2), SCATTER); 
+        setItem(tmpx, tmpy, createRandomItem(lv + 2), SCATTER);
       setMonster(tmpx, tmpy, makemonst(lv + monstbump), SCATTER);
     }
   }
@@ -396,8 +400,8 @@ function makeobject(depth) {
     }
     else if (depth != MAXLEVEL) {
       fillroom(OSTAIRSUP, 0); /* no up stairs on V1 */
-    } 
-  } 
+    }
+  }
 
   if (ULARN) {
     if (depth > 3 &&          // > 3
@@ -429,7 +433,7 @@ function makeobject(depth) {
     fillroom(OPIT, 0);
     fillroom(OIVTRAPDOOR,0);
   }
-  /* regular pits */ 
+  /* regular pits */
   fillmroom(rund(3), OPIT, 0);
 
   if (ULARN || (depth != DBOTTOM) && (depth != VBOTTOM))
@@ -439,9 +443,9 @@ function makeobject(depth) {
   fillmroom(rnd(3) - 2, OIVDARTRAP, 0);
   fillmroom(rnd(3) - 2, OIVTELETRAP, 0);
 
-  if (depth == 1) 
+  if (depth == 1)
     fillmroom(1, OCHEST, depth);
-  else 
+  else
     fillmroom(rund(2), OCHEST, depth);
 
   if (depth < MAXLEVEL) {
@@ -452,14 +456,14 @@ function makeobject(depth) {
   }
 
   var i;
-  for (i = 0; i < rnd(4) + 3; i++) 
+  for (i = 0; i < rnd(4) + 3; i++)
     fillroom(OPOTION, newpotion()); /* make a POTION */
-  for (i = 0; i < rnd(5) + 3; i++) 
+  for (i = 0; i < rnd(5) + 3; i++)
     fillroom(OSCROLL, newscroll()); /* make a SCROLL */
-  for (i = 0; i < rnd(12) + 11; i++) 
+  for (i = 0; i < rnd(12) + 11; i++)
     fillroom(OGOLDPILE, 12 * rnd(depth + 1) + (depth << 3) + 10); /* make GOLD */
 
-  if (depth == (ULARN ? 8 : 5)) 
+  if (depth == (ULARN ? 8 : 5))
     fillroom(OBANK2, 0); /* branch office of the bank */
 
   if (ULARN && depth >= 4) {
