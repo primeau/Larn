@@ -603,7 +603,6 @@ async function parse(e, key) {
   //
   if (key == 'M') {
     nomove = NOMOVE;
-    viewflag = 1;
     waitUntilRecovered();
     return;
   }

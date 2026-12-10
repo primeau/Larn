@@ -10,12 +10,12 @@ function saveGame(isCheckPoint) {
       error = localStorageSetObject(logname, state);
     }
 
-    /* 
-      save checkpointbackup, or an emergency backup which can 
-      be restored via new wizard passwords 
+    /*
+      save checkpointbackup, or an emergency backup which can
+      be restored via new wizard passwords
 
-      v511 -- checkpoints and savegame backups were being badly 
-      abused (1000's/day) by a player for high scores. now these 
+      v511 -- checkpoints and savegame backups were being badly
+      abused (1000's/day) by a player for high scores. now these
       games won't be recorded
     */
     state.cheat = true;
@@ -51,7 +51,7 @@ function loadSavedGame(savedState, isCheckPoint) {
 
   loadState(savedState);
 
-  /* 
+  /*
     save game integrity check (mostly for development)
     1) stringify saved state
     2) stringify current state that was loaded from saved state
@@ -149,7 +149,7 @@ function loadState(state) {
   setMode(amiga_mode, getPref('retro_mode'), getPref('original_objects'));
 
   dnd_item = state.dnd_item;
-  genocide = state.genocide; 
+  genocide = state.genocide;
 
   logname = state.logname;
   debug_used = state.debug_used;
@@ -172,7 +172,6 @@ function loadState(state) {
   dropflag = state.dropflag;
   rmst = state.rmst;
   nomove = state.nomove;
-  viewflag = state.viewflag;
   lasttime = state.lasttime;
   spheres = state.spheres;
 }

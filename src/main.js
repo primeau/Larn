@@ -571,10 +571,8 @@ function mainloop(e, key) {
   MOVED_WORLD = false;
 
   /* show stuff around the player */
-  if (viewflag == 0)
     showcell(player.x, player.y);
 
-  viewflag = 0;
   exploreHitflag |= hitflag; // JS Larn: copy hitflag for use in explore code
   hitflag = 0;
 

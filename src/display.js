@@ -545,24 +545,9 @@ function showcell(x, y) {
   const miny = vy(y - range);
   const maxy = vy(y + range);
   
-  let i, j, m;
-  for (j = miny; j <= maxy; j++) {
-    for (m = minx; m <= maxx; m++) {
-      if ((getKnow(m, j) & KNOWHERE) == 0) {
-        x = maxx;
-
-        // code review:
-        // The loop reuses x as a scratch variable, clobbering the caller's coordinate. 
-        // The commented-out updateWalls(x, y, range) directly below would silently 
-        // receive a wrong value. Rename the inner variable to e.g. scanx.
-
-        while (getKnow(x, j) & KNOWHERE)
-          --x;
-        for (i = m; i <= x; i++) {
+  for (let j = miny; j <= maxy; j++) {
+    for (let i = minx; i <= maxx; i++) {
           setKnow(i, j, KNOWALL);
-        }
-        m = maxx;
-      }
     }
   }
 
@@ -894,6 +879,8 @@ async function onMouseClick(event) {
 function mouseLook(x, y) {
   const monster = monsterAt(x, y);
   const item = itemAt(x, y);
+
+  debug(`mouseLook(): (${x}, ${y})`);
 
   if (!item) return;
 

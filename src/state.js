@@ -73,7 +73,6 @@ var outstanding_taxes = 0; /* present tax bill from score file */
 var dropflag = 0; /* if 1 then don't lookforobject() next round */
 var rmst = 120; /* random monster creation counter */
 var nomove = 0; /* if (nomove) then don't count next iteration as a move */
-var viewflag = 0; /* if viewflag then we have done a 99 stay here and don't showcell in the main loop */
 var lasttime = 0; /* last time in bank */
 var spheres = [];
 
@@ -129,7 +128,6 @@ function GameState(save) {
   this.dropflag = dropflag;
   this.rmst = rmst;
   this.nomove = nomove;
-  this.viewflag = viewflag;
   this.lasttime = lasttime;
   this.spheres = spheres;
 }
