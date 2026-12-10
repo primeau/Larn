@@ -223,7 +223,6 @@ async function parse(e, key) {
   // STAY HERE
   //
   if (key == '.' || key == '5') {
-    viewflag = 1;
     return;
   }
 

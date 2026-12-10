@@ -262,7 +262,6 @@ lasthy:${lasthy}
 prayed:${prayed}
 dropflag:${dropflag}
 rmst:${rmst}
-viewflag:${viewflag}
 lasttime:${lasttime}
 
 bottomline:${player ? player.getBottomLine() : "NA"}
