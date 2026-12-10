@@ -320,7 +320,7 @@ const MazeExplorer = {
     exploreHitflag = 0;
     playerInputCount = 0;
     let stepResult = { result: false };
-    
+
     while (activeExplorer == this && playerInputCount == 0 &&
           (stepResult = await this.step()).result) {
       // Keep stepping until exploration is complete or interrupted
@@ -337,6 +337,8 @@ const MazeExplorer = {
     if (activeExplorer == this) {
       activeExplorer = null;
     }
+
+    // console.log(`explore result: ${JSON.stringify(result)}, stepResult: ${JSON.stringify(stepResult)}`);
 
     if (stepResult.message) {
       updateLog(stepResult.message);
@@ -487,7 +489,7 @@ function wantItem(item) {
 
   // if (getPref('explore_pickup') === EXPLORE_PICKUP_GOLD) return false; // covered below
   if (item.matches(OGOLDPILE)) return true; // if it's gold, take it
-  
+
   if (pocketfull()) return false; // no room
 
   if (getPref('explore_pickup') === EXPLORE_PICKUP_ALL) return true; // have room, take anything
@@ -500,7 +502,7 @@ function wantItem(item) {
     if (item.isArmor()) return (getAC(player.WEAR) < getAC(item));
     if (item.matches(OSHIELD)) return (getAC(player.SHIELD) < getAC(item));
     return true; // it's not bad, take it
-  } 
+  }
 
   return false; // not sure how we got here, don't take it
 }

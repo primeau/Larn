@@ -70,16 +70,12 @@ function monsterAt(x, y) {
 
 
 
-function setMonster(x, y, monster, placement) {
+function setMonster(x, y, monster, placement = OVERWRITE) {
   if (!inBounds(x, y)) {
     debug(`setMonster(): bad args`, x, y, monster);
     return null;
   }
 
-  if (!placement) {
-    placement = OVERWRITE;
-  }
-  
   if (placement === SCATTER || placement === EXACT_OR_SCATTER) {
     let dx, dy;
     let ok = (placement === EXACT_OR_SCATTER) ? cgood(x, y, false, true) : false;
@@ -94,7 +90,7 @@ function setMonster(x, y, monster, placement) {
       }
     }
     if (!ok) {
-      debug(`setMonster(): placement`, placement, ok, x, y, monster);
+      debug(`setMonster(): (${x}, ${y})`, ok, placement, monster);
       return null;
     }
   }
@@ -255,7 +251,7 @@ Monster.prototype = {
   },
 
   /*
-   * Can we chop this thing's head off with the Vorpal Blade? 
+   * Can we chop this thing's head off with the Vorpal Blade?
    */
   canBehead() {
     if (this.isDemon()) return false;
@@ -629,8 +625,7 @@ function cgood(x, y, itm, monst) {
 
 
 
-function dropItemNearPlayer(item, placement) {
-  if (!placement) placement = EXACT_OR_SCATTER;
+function dropItemNearPlayer(item, placement = EXACT_OR_SCATTER) {
   setItem(player.x, player.y, item, placement);
 }
 
@@ -981,7 +976,7 @@ function spattack(monster, attack, xx, yy) {
     }
   }
 
-  /* 12.5.0 - seems like this is missing from the original. updated to no special attack 
+  /* 12.5.0 - seems like this is missing from the original. updated to no special attack
      for naga with spirit protection, but leave at 50% if scarab of negate spirit (done in hitplayer())
   */
   if (ULARN && monster.matches(SPIRITNAGA)) {

@@ -59,6 +59,7 @@ async function play() {
   logname = localStorageGetObject('logname', logname);
 
   loadPreferences();
+
   if (isMobile()) {
     // override defaults, yes do both on left click
     overridePref('identify_button', MOUSE_LEFT_CLICK);
@@ -199,7 +200,7 @@ function enableDebug() {
 
 function reportBug() {
   let email = `eye@larn.org`;
-  let subject = `${logname} found a bug in Larn`;
+  let subject = `${logname} found a bug in ${GAMENAME}`;
   let body_message = `
 [Thanks for reporting a bug, please add as much info as you can here]
 
@@ -240,7 +241,6 @@ floor_char:${getPref('floor_char')}
 custom_monsters:${getPref('custom_monsters')}
 no_intro:${getPref('no_intro')}
 
-dnd_item:${dnd_item}
 genocide:${genocide}
 
 debug_used:${debug_used}

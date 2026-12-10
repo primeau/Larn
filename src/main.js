@@ -139,36 +139,30 @@ function sethard(hard) {
 
   // console.log(`setting difficulty: ` + getDifficulty());
 
-  var i;
-  var k = getDifficulty();
-  if (getDifficulty() > 0)
-    for (var j = 0; j < monsterlist.length; j++) {
-      var monster = monsterlist[j];
-
+  let stat;
+  const gamediff = getDifficulty();
+  if (gamediff > 0) {
+    for (let monster of monsterlist) {
       /* JRP we don't need to worry about blowing int boundaries
          so we can keep making things harder as difficulty goes up */
-      i = ((6 + k) * monster.hitpoints + 1) / 6;
-      if (!ULARN) monster.hitpoints = Math.min(32767, Math.round(i));
-      monster.hitpoints = Math.round(i);
+      stat = ((6 + gamediff) * monster.hitpoints + 1) / 6;
+      monster.hitpoints = Math.round(stat);
 
-      i = ((6 + k) * monster.damage + 1) / 5;
-      if (!ULARN) monster.damage = Math.min(127, Math.round(i));
-      monster.damage = Math.round(i);
+      stat = ((6 + gamediff) * monster.damage + 1) / 5;
+      monster.damage = Math.round(stat);
 
-      i = (10 * monster.gold) / (10 + k);
-      monster.gold = Math.min(32767, Math.round(i));
-      monster.gold = Math.round(i);
+      stat = (10 * monster.gold) / (10 + gamediff);
+      monster.gold = Math.round(stat);
 
-      i = monster.armorclass - k;
-      monster.armorclass = Math.max(-127, Math.round(i));
-      monster.armorclass = Math.round(i);
+      stat = monster.armorclass - gamediff;
+      monster.armorclass = Math.round(stat);
 
-      i = (7 * monster.experience) / (7 + k) + 1;
-      monster.experience = Math.max(1, Math.round(i));
-      monster.experience = Math.round(i);
+      stat = (7 * monster.experience) / (7 + gamediff) + 1;
+      monster.experience = Math.round(stat);
 
       //console.log(`${monster.char}: hp:${monster.hitpoints}, d:${monster.damage}, g:${monster.gold}, ac:${monster.armorclass}, x:${monster.experience}`);
     }
+}
 }
 
 
@@ -649,6 +643,8 @@ function moveworld(passtime = true) {
       player.monsterTurnToggle = !player.monsterTurnToggle;
       baseMove = player.monsterTurnToggle;
     }
+
+    // console.log(`baseMove=${baseMove}`, `playerFast=${playerFast} monstFast=${monstFast} slowMonsterToggle=${player.slowMonsterToggle}`);
 
     if (baseMove) {
       /* Flip the slow-monster toggle BEFORE calling movemonst so that

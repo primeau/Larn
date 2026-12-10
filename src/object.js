@@ -5,7 +5,7 @@ var youFound;  // set in config
 var period;    // set in config
 
 
-/* 
+/*
 This is the base object for every item in the game
 It only has 2 fields to reduce the size of saved games since localstorage is limited to 5MB
 */
@@ -79,7 +79,7 @@ class Item {
     return name;
   }
 
-  
+
 
   toString(inStore, showAll, tempPlayer) {
     var description = this.getDescription();
@@ -300,7 +300,7 @@ const NO_CARRY = false;
 
 
 
-/* 
+/*
 DungeonObject extends Item and is used to store static characteristics
 of anything that can be found in the dungeon
 */
@@ -372,7 +372,7 @@ function createObject(item, arg) {
   if (!item) return null;
 
   // create item via an ID (used in dnd_store, wizard mode)
-  // otherwise the item passed in is already a DungeonItem 
+  // otherwise the item passed in is already a DungeonItem
   // to be duplicated as a regular Item
   if (typeof item == 'number') {
     item = itemlist[item];
@@ -390,9 +390,9 @@ function createObject(item, arg) {
 
   /*
     12.5.3:
-    books used to be randomly generated at read time based 
+    books used to be randomly generated at read time based
     on the level of the book
-    we want to precompute for GOTW, but only have 1 arg to 
+    we want to precompute for GOTW, but only have 1 arg to
     work with so now:
       arg = 100 * book level + spell index
   */
@@ -421,10 +421,10 @@ function getSpellFromLevel(lev) {
   // this code varies between 12.0, 12.4.4, and ularn 1.6.3
   // i think this makes the most sense
 	if (lev <= 3) {
-		spell = splev[lev];		
+		spell = splev[lev];
 		spellIndex = rund(spell);
 	} else {
-		spell = splev[lev] - 9;		
+		spell = splev[lev] - 9;
 		spellIndex = rnd(spell) + 9;
 	}
 
@@ -638,16 +638,12 @@ function itemAt(x, y) {
 
 
 
-function setItem(x, y, item, placement) {
+function setItem(x, y, item, placement = OVERWRITE) {
   if (!inBounds(x, y)) {
     debug(`setItem(): bad args`, x, y, item);
     return null;
   }
 
-  if (!placement) {
-    placement = OVERWRITE;
-  }
-  
   if (placement === SCATTER || placement === EXACT_OR_SCATTER) {
     let dx, dy;
     let ok = (placement === EXACT_OR_SCATTER) ? cgood(x, y, true, false) : false;
@@ -662,7 +658,7 @@ function setItem(x, y, item, placement) {
       }
     }
     if (!ok) {
-      debug(`setItem(): fail`, placement, ok, x, y, item);
+      debug(`setItem(): (${x}, ${y})`, ok, placement, item);
       return null;
     }
   }
@@ -689,11 +685,11 @@ function setWallArg(x, y) {
   var item;
   item = itemAt(x, y - 1);
   if (item && item.isDoorOrWall() /* && getKnow(x, y - 1) */) wall.arg += 2; // up
-  item = itemAt(x + 1, y); 
+  item = itemAt(x + 1, y);
   if (item && item.isDoorOrWall() /* && getKnow(x + 1, y) */) wall.arg += 4; // right
   item = itemAt(x, y + 1);
   if (item && item.isDoorOrWall() /* && getKnow(x, y + 1) */) wall.arg += 8; // down
-  item = itemAt(x - 1, y); 
+  item = itemAt(x - 1, y);
   if (item && item.isDoorOrWall() /* && getKnow(x - 1, y) */) wall.arg += 16; // left
 }
 
@@ -1058,7 +1054,7 @@ function oelevator(direction) {
       newcavelevel(newLevel);
     }
   }
-  // going down 
+  // going down
   else {
     if (level == DBOTTOM || level == (VBOTTOM)) {
       //nap(2000);
@@ -1102,7 +1098,7 @@ function oteleport(teleportSelf, teleportMessage) {
   if (teleportSelf && level != 0) {
     if (rnd(151) < 3) {
 
-      // idea: (rnd(151) < 3 + getDifficulty()) or + rnd(getDifficulty()) ? 
+      // idea: (rnd(151) < 3 + getDifficulty()) or + rnd(getDifficulty()) ?
       // might be too fast of a progression. would be smoother to go from 1 in 75 to 1 in 74 etc
 
       /*
