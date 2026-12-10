@@ -32,6 +32,39 @@ function print_help() {
   blt();
 }
 
+
+
+const insults = [
+  `addlepated ninny`,
+  `blathering oaf`,
+  `dandiprat knave`,
+  `feckless ragamuffin`,
+  `fiddling nincompoop`,
+  `flea-ridden lackwit`,
+  `impudent peasant`,
+  `insipid buffoon`,
+  `insufferable pillock`,
+  `low-born rascal`,
+  `meatheaded gadabout`,
+  `mumpsimus looby`,
+  `nugatory bootlicker`,
+  `pathetic miscreant`,
+  `perfidious dastard`,
+  `pompous coxcomb`,
+  `shrieking rapscallion`,
+  `sniveling varlet`,
+  `tiresome cur`,
+  `weak-willed milksop`,
+  `witless dolt`,
+];
+
+function getInsult() {
+  const weekNumber = getISOWeek(new Date());
+  return insults[weekNumber % insults.length];
+}
+
+
+
 function initHelpPages() {
 
 helppages[0] = !GOTW ?
@@ -62,22 +95,25 @@ journey into these caverns.\n\
 <b>From:</b> Count Endelford ${lt}endelford@larn.org${gt}\n\
 <b>Subject:</b> Thinking of you\n\
 \n\
-I have devised a trial for you, worm. Your reputation precedes you though \n\
-I find it laughable.\n\
+I have devised a trial, you ${getInsult()}. Your reputation precedes you\n\
+though I find it laughable. It is time to prove yourself.\n\
 \n\
-The rules for this challenge are as follows:\n\
-o The contest resets as Sunday falls (23:59 UTC).\n\
-o You may play only once. Should you attempt a second journey, expect no mercy.\n\
-o Saving progress is forbidden. Only the weak seek refuge in such cowardice.\n\
-o Wizard mode is strictly and severely forbidden. Invoke it, and my wrath will\n\
-  be swift and absolute.\n\
+The rules are as follows:\n\
 \n\
-I present this challenge because I despise you and the opportunity to watch\n\
+  · All players face the same challenge.\n\
+  · You may play only once.\n\
+  · Saving progress is forbidden.\n\
+  · Wizard mode is strictly and severely forbidden.\n\
+  · The contest resets each Sunday (23:59 UTC).\n\
+\n\
+I present this challenge because I despise you, and the opportunity to watch\n\
 you fail weekly delights me. I eagerly await your inevitable demise.\n\
 \n\
 With deepest contempt,\n\
 Endelford\n\
 `;
+
+
 
 const helpIDMouseImage = getPref('identify_button') === MOUSE_LEFT_CLICK ? `↖` :
                          getPref('identify_button') === MOUSE_SHIFT_CLICK ? `↖` :
@@ -108,6 +144,8 @@ const exploreendtag = getPref('explore_toggle') ? `` : `</dim>`;
 const teleportstarttag = player?.LEVEL >= 10 ? `` : `<dim>`;
 const teleportendtag = player?.LEVEL >= 10 ? `` : `</dim>`;
 
+
+
 helppages[1] =
 `                       <b>Help File for The Caverns of ${GAMENAME}</b>
 
@@ -119,7 +157,7 @@ helppages[1] =
   c  cast a spell            C  close a door             >  go down stairs
   d  drop an item            D  drink at a fountain      ${stairstarttag}{  travel to up${stairendtag}
   e  eat something           E  enter a store, dungeon   ${stairstarttag}}  travel to down${stairendtag}
-  f  tidy up at a fountain      or volcanic shaft        
+  f  tidy up at a fountain      or volcanic shaft
   g  get pack weight         ${objectstarttag}G  travel to object         ${objectendtag}^  identify a trap
   i  inventory your pockets  I  list all known items     :  look at object you
   o  open a door or chest    O  options                     are standing on
@@ -129,9 +167,9 @@ helppages[1] =
   s  sit on a throne         S  save the game               ${helpgostarttag}${helpGoLabel2}${helpgoendtag}
   t  take an item            T  take off armor           !  toggle key hints
   v  print program version   V  view conducts            @  toggle auto-pickup
-  w  wield a weapon          W  wear armor 
+  w  wield a weapon          W  wear armor
   z  show scores             ${teleportstarttag}Z  teleport yourself${teleportendtag}        ?  this help screen`;
-  
+
   // letters remaining:
   // F
   // m  move without picking up an object
