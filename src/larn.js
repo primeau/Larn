@@ -72,6 +72,8 @@ async function play() {
   document.title = GAMENAME;
 
   initHelpPages();
+
+  initStoreInventory();
   
   await loadFonts();
 

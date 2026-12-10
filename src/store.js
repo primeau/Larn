@@ -99,7 +99,6 @@ function dungeon() {
 
 
 
-
 function shuffleMonster(oldx, oldy) {
   const monster = monsterAt(oldx, oldy);
   if (monster) {
@@ -108,7 +107,6 @@ function shuffleMonster(oldx, oldy) {
     setMonster(oldx, oldy, monster, SCATTER); // put it anywhere else
   }
 }
-
 
 
 
@@ -123,8 +121,6 @@ var dndindex = 0;
 
 function dndstore() {
   setMazeMode(false);
-
-  initpricelist();
 
   /*
    * Easter Egg #2 -- recreate the DOS Larn 12.0 experience for Rob
@@ -206,7 +202,7 @@ function dnd_parse(key) {
         from the store are special and are reduced in resale value and
         quality as difficulty goes up
       */
-      /* 
+      /*
       v12.5.1:
         Removed this feature
       */
@@ -253,14 +249,14 @@ function dnditem(i) {
 
   // index
   const indexString = `${getCharFromIndex(i % 26)}) `;
-  
+
   // description
   const item = createObject(dnd_item[i].itemId, dnd_item[i].arg);
   let itemString;
   if (item.matches(OPOTION)) itemString = item.toString(true).substring(8).padEnd(28);
   else if (item.matches(OSCROLL)) itemString = item.toString(true).substring(8).padEnd(28);
   else itemString = item.toString(true).padEnd(28);
-  
+
   // price
   const priceString = price.toString().padStart(6);
 
@@ -409,9 +405,9 @@ function bank_parse(key) {
 function bankmessage(str, duration) {
   if (mazeMode) return;
 
-  if (duration === 0) 
+  if (duration === 0)
     cl_dn(1, 23);
-  else 
+  else
     cl_dn(1, 24);
 
   bank_print_gold();
@@ -593,7 +589,6 @@ function otradepost() {
   setMazeMode(false);
 
   setCharCallback(parse_tradepost);
-  initpricelist();
 
   // clear();
 
@@ -700,7 +695,7 @@ function parse_tradepost(key) {
       } else {
         var izarg = item.arg;
 
-        /* 12.5.3 
+        /* 12.5.3
            books are precomputed for GOTW and have
             arg = 100 * book level + spell index
         */
@@ -1198,17 +1193,5 @@ function storemessage(str, duration) {
   if (duration && duration != 0) {
     napping = true;
     doGlobalTimeout(storemessage, duration, ``, 0);
-  }
-}
-
-
-
-function initpricelist() {
-  if (!dnd_item) {
-    dnd_item = [];
-    for (var i = 0; i < STORE_INVENTORY.length; i++) {
-      var tmp = STORE_INVENTORY[i];
-      dnd_item[i] = new DNDItem(tmp[0], tmp[1], tmp[2], tmp[3]);
-    }
   }
 }

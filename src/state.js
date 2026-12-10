@@ -12,7 +12,6 @@ var player;
 var playerID;
 var playerIP = `0`;
 var gameID = Math.random().toString(36).substring(2, 12);
-// var gameID = `testgameid`;
 var PARAMS = {};
 var recording = {};
 
@@ -24,7 +23,6 @@ var napping = false; /* prevent keyboard input while a nap event is happening */
 
 var amiga_mode = false;
 
-var dnd_item = null;
 var genocide = [];
 
 var logname = `Adventurer`;
@@ -103,7 +101,7 @@ function GameState(save) {
 
   this.amiga_mode = amiga_mode;
   this.prefs = getPreferenceValues();
-  
+
   this.dnd_item = dnd_item;
   this.genocide = genocide;
 

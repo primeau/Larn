@@ -4,15 +4,19 @@
 /* never, ever, never use a code formatter here */
 /************************************************/
 
-var DNDItem = function DNDItem(price, itemId, arg, qty) {
+let dnd_item = null;
+
+let DNDItem = function DNDItem(price, itemId, arg, qty) {
   this.price = price;
   this.itemId = itemId;
   this.arg = arg;
   this.qty = qty;
 }
 
-var STORE_INVENTORY; // set in config.js
-var MAXITM;          // set in config.js now
+let STORE_INVENTORY; // set in initStoreInventory()
+let MAXITM;          // set in initStoreInventory()
+
+
 
 const LARN_STORE_INVENTORY = [
   /* cost  name                arg  how many */
@@ -49,9 +53,9 @@ const LARN_STORE_INVENTORY = [
   [55000,  OSPIRITSCARAB.id,    0,  0],
   [50000,  OCUBEofUNDEAD.id,    0,  0],
   [60000,  ONOTHEFT.id,         0,  0],
-  [5900,   OCHEST.id,           6,  1],
-  [2000,   OBOOK.id,            8 * 100 + rnd(24) + 9,  1], /* 12.5.3 - precompute level 8 book for gotw */
-  [100,    OCOOKIE.id,          0,  3],
+  [5900,   OCHEST.id,           6,  1], /* TODO for GOTW */
+  [2000,   OBOOK.id,            0,  1], /* 12.5.3 - computed in initStoreInventory() for gotw */
+  [100,    OCOOKIE.id,          0,  3], /* TODO for GOTW */
   [200,    OPOTION.id,          0,  6],
   [900,    OPOTION.id,          1,  5],
   [5200,   OPOTION.id,          2,  1],
@@ -123,7 +127,7 @@ const ULARN_STORE_INVENTORY = [
   [10000,  O2SWORD.id,          0,  2],
   [50000,  OSWORD.id,           0,  1],
   [200000, OLANCE.id,           0,  1],
-  [20000,  OSWORDofSLASHING.id, 0,  0], 
+  [20000,  OSWORDofSLASHING.id, 0,  0],
   [75000,  OHAMMER.id,          0,  0],
   [1500,   OPROTRING.id,        1,  1],
   [850,    OSTRRING.id,         1,  1],
@@ -134,12 +138,12 @@ const ULARN_STORE_INVENTORY = [
   [2200,   OREGENRING.id,       0,  1],
   [10000,  ORINGOFEXTRA.id,     0,  1],
   [2800,   OBELT.id,            0,  1],
-  [4000,   OAMULET.id,          0 /*5*/,  1],
+  [4000,   OAMULET.id,          5,  1],
   [5000,   OCUBEofUNDEAD.id,    0,  0],
   [6000,   ONOTHEFT.id,         0,  0],
-  [5900,   OCHEST.id,           3,  1],
-  [2000,   OBOOK.id,            2 * 100 + rund(9),  1], /* 12.5.3 - precompute level 2 book for gotw */
-  [100,    OCOOKIE.id,          0,  3],
+  [5900,   OCHEST.id,           3,  1], /* TODO for GOTW */
+  [2000,   OBOOK.id,            0,  1], /* 12.5.3 - computed in initStoreInventory() for gotw */
+  [100,    OCOOKIE.id,          0,  3], /* TODO for GOTW */
   [6660,   OHANDofFEAR.id,      0,  0],
   [200,    OPOTION.id,          0,  6],
   [900,    OPOTION.id,          1,  5],
@@ -197,3 +201,26 @@ const ULARN_STORE_INVENTORY = [
   [95000,  OPSTAFF.id,          0,  0],
   [100000, OLIFEPRESERVER.id,   0,  0]
 ];
+
+
+
+function initStoreInventory() {
+  if (!dnd_item) {
+
+    dnd_item = [];
+    STORE_INVENTORY = ULARN ? ULARN_STORE_INVENTORY : LARN_STORE_INVENTORY;
+    MAXITM = STORE_INVENTORY.length;
+
+    /* 12.5.3 - precompute level 2 or 8 book for gotw */
+    const bookLevel = ULARN ?  2 * 100 + rund(9) : 8 * 100 + rnd(24) + 9;
+    debug(`initStoreInventory: bookLevel=${bookLevel}`);
+
+    for (let i = 0; i < STORE_INVENTORY.length; i++) {
+      // if (STORE_INVENTORY[i][1] === OCHEST.id) {}
+      if (STORE_INVENTORY[i][1] === OBOOK.id) STORE_INVENTORY[i][2] = bookLevel;
+      // if (STORE_INVENTORY[i][1] === OCOOKIE.id) {}
+      const tmp = STORE_INVENTORY[i];
+      dnd_item[i] = new DNDItem(tmp[0], tmp[1], tmp[2], tmp[3]);
+    }
+  }
+}

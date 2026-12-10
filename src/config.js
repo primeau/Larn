@@ -29,10 +29,6 @@ function setGameConfig() {
     splev = ULARN ? ULARN_splev : LARN_splev;
     spelweird = ULARN ? ULARN_spelweird : LARN_spelweird;
 
-    // BUILDINGS
-    STORE_INVENTORY = ULARN ? ULARN_STORE_INVENTORY : LARN_STORE_INVENTORY;
-    MAXITM = STORE_INVENTORY.length;
-
     MAX_BANK_BALANCE = ULARN ? 1000000 : 500000;
     OBANK.desc = `the bank of ${GAMENAME}`;
     OBANK2.desc = `the ${ULARN ? 8 : 5}th branch of the Bank of ${GAMENAME}`;
@@ -121,7 +117,7 @@ function setGameConfig() {
     monsterlist[DEMONLORD+6].color = `crimson`;
     monsterlist[DEMONPRINCE].color = `crimson`;
     if (ULARN) monsterlist[LUCIFER].color = `crimson`;
-    
+
     lt = amiga_mode ? `<` : `&lt`;
     gt = amiga_mode ? `>` : `&gt`;
 
