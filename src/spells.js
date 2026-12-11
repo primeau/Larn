@@ -908,10 +908,10 @@ function godirect(spnum, x, y, dx, dy, dam, delay, cshow, stroverride) {
     if (ULARN && (monster.matches(LUCIFER) || (monster.isDemon() && rnd(100) < 10))) {
       dx *= -1;
       dy *= -1;
-      
+
       // /* 12.5.3 - idea: wake the demon: not in the original but seems apropriate since
       //             monsters will respond when hit by a spell that they resist and this is similar
-      //           - i'm not enabling this though, because it means you can wake lucifer from 
+      //           - i'm not enabling this though, because it means you can wake lucifer from
       //             a distance without risk. you can still use dry/web/etc like normal but at
       //             least you have to be able to survive a hit
       // */
@@ -1031,7 +1031,6 @@ function exitspell() {
   napping = false;
   nomove = MOVED;
   moveworld(); // monsters need a chance to attack
-  MOVED_WORLD = false;
   paint();
 }
 

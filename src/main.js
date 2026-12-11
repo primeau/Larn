@@ -534,6 +534,9 @@ function mainloop(e, key) {
   }
 
   nomove = MOVED;
+  MOVED_WORLD = false;
+  exploreHitflag |= hitflag; // keep the stale hit (e.g. from exitspell) for explore code
+  hitflag = 0;
 
   parse(e, key);
 
@@ -562,13 +565,11 @@ function mainloop(e, key) {
   }
 
   if (!MOVED_WORLD) moveworld();
-  MOVED_WORLD = false;
 
   /* show stuff around the player */
     showcell(player.x, player.y);
 
-  exploreHitflag |= hitflag; // JS Larn: copy hitflag for use in explore code
-  hitflag = 0;
+  exploreHitflag |= hitflag; // not cleared here; run()/rest need it cleared at next mainloop start
 
   if (gtime >= 400 && gtime % 400 == 0) {
     saveGame(true);
@@ -679,19 +680,36 @@ function moveworld(passtime = true) {
 
 
 function run(dir) {
-  var i = 1;
-  while (i == 1) {
-    i = moveplayer(dir);
-    if (i > 0) {
-      moveworld(false); // don't advance time when running
+  let oldgtime = gtime;
+
+  let keepMoving = true;
+  let moveNum = 0;
+
+  /* note: a future fix is required to make it possible to trigger traps when running.
+           this bug also exists in the original game.
+  */
+
+  while (keepMoving && !GAMEOVER) {
+    keepMoving = moveplayer(dir);
+    if (nomove === MOVED) {
+      moveNum++;
+      // let passtime = true;             /* for @friedev: advance time every move */
+      // let passtime = moveNum % 3 == 0; /* for @rtwod: only advance time every N moves */
+      let passtime = false;               /* for @jay: don't advance time when running */
+      moveworld(passtime);
     }
     if (hitflag == 1) {
-      i = 0;
+      keepMoving = false;
     }
-    if (i != 0) {
       showcell(player.x, player.y);
     }
+
+  if (moveNum > 0) {
+    nomove = MOVED;
+    if (gtime === oldgtime && player.TIMESTOP == 0) gtime++; // add at least one tick
   }
+
+  // debug(`oldgtime: ${oldgtime}, gtime: ${gtime}, diff: ${gtime - oldgtime}, moves: ${moveNum}`);
 }
 
 
@@ -708,6 +726,12 @@ function waitUntilRecovered() {
   let recovering_spells = player.SPELLS < player.SPELLMAX;
   let recovered_hp = !recovering_hp;
   let recovered_spells = !recovering_spells;
+
+  const item = itemAt(player.x, player.y);
+  if (item.isTrap()) {
+    updateLog(`You can't rest on a trap!`);
+    return;
+  }
 
   // Don't wait if already fully recovered
   while (recovering_hp || recovering_spells) {

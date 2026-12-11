@@ -572,8 +572,8 @@ function show1cell(x, y) {
     moveplayer(dir)
  
     subroutine to move the player from one room to another
-    returns 0 if can't move in that direction or hit a monster or on an object
-    else returns 1
+    returns false if can't move in that direction or hit a monster or on an object
+    else returns true
     nomove is set to 1 to stop the next move (inadvertent monsters hitting
     players when walking into walls) if player walks off screen or into wall
  */
@@ -598,7 +598,7 @@ function moveplayer(dir) {
 
   if (!inBounds(k, m)) {
     nomove = NOMOVE;
-    return 0;
+    return false;
   }
 
   const item = itemAt(k, m);
@@ -609,19 +609,19 @@ function moveplayer(dir) {
    */
   if ((item.matches(OCLOSEDDOOR) || item.matches(OWALL)) && player.WTW == 0) {
     nomove = NOMOVE;
-    return 0;
+    return false;
   }
 
   if (item.matches(OHOMEENTRANCE)) {
     newcavelevel(0);
     moveNear(OENTRANCE, false);
-    return 0;
+    return false;
   }
 
   /* hit a monster */
   if (monster) {
     hitmonster(k, m);
-    return 0;
+    return false;
   }
 
   /* check for the player ignoring an altar when in command mode. */
@@ -636,10 +636,10 @@ function moveplayer(dir) {
   player.x = k;
   player.y = m;
 
-  if (!item.matches(OEMPTY) && !item.isInvisibleTrap()) {
-    return 0;
+  if (item.matches(OEMPTY) || item.isInvisibleTrap()) {
+    return true;
   } else {
-    return 1;
+    return false;
   }
 }
 

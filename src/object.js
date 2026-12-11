@@ -799,8 +799,9 @@ function lookforobject(do_ident, do_pickup) {
       return;
     setItem(player.x, player.y, OTELEPORTER);
     setKnow(player.x, player.y, KNOWALL);
-    lookforobject(do_ident, do_pickup);
     /* fall through to OTELEPORTER case below!!! */
+    lookforobject(do_ident, do_pickup);
+    // hitflag = 1; // cue to stop running?
   }
   //
   else if (item.matches(OTELEPORTER)) {
@@ -816,6 +817,7 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to OTRAPARROW case below!!! */
     lookforobject(do_ident, do_pickup);
+    // hitflag = 1; // cue to stop running?
     return;
   }
   //
@@ -834,6 +836,7 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to ODARTRAP case below!!! */
     lookforobject(do_ident, do_pickup);
+    // hitflag = 1; // cue to stop running?
     return;
   }
   //
@@ -853,6 +856,7 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to OTRAPDOOR case below!!! */
     lookforobject(do_ident, do_pickup);
+    // hitflag = 1; // cue to stop running?
     return;
   }
   //
