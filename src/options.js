@@ -734,18 +734,21 @@ function setMonsterNames(monsterString) {
 }
 
 function updateCustomMonsters(customList) {
+  // restore defaults
   const defaults = ULARN ? ULARN_monsterlist : LARN_monsterlist;
   monsterlist.forEach((monster, i) => monster.desc = defaults[i].desc);
 
   // stored names come from localStorage or savegames: skip malformed data rather than block the game
   if (!Array.isArray(customList)) return;
+
+  // apply custom names
   for (const customPair of customList) {
     if (!Array.isArray(customPair) || customPair.length < 2) continue;
     const [char, name] = customPair;
     const monster = monsterlist.find((m) => m.char === char);
     if (monster) {
       console.log(`renaming ${monster.desc} to '${name}'`);
-      monster.desc = name;
+      monster.desc = name.substring(0, 24);
     }
   }
 }

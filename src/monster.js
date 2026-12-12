@@ -1,6 +1,6 @@
 'use strict';
 
-var Monster = function Monster(char, desc, level, armorclass, damage, attack, intelligence, gold, hitpoints, experience, arg, awake, moved) {
+var Monster = function Monster(char, desc, level, armorclass, damage, attack, intelligence, gold, hitpoints, experience, arg, color, awake, moved) {
   this.arg = arg;
 
   this.char = char;
@@ -15,10 +15,11 @@ var Monster = function Monster(char, desc, level, armorclass, damage, attack, in
 
   this.inventory = [];
   this.hitpoints = hitpoints;
+  this.color = color;
+
   this.awake = awake;
   this.moved = moved;
 
-  this.color = NO_COLOR;
 }
 
 
@@ -39,7 +40,7 @@ function createMonster(monst) {
   var monster = new Monster(monst.char, monst.desc, monst.level,
     monst.armorclass, monst.damage, monst.attack,
     monst.intelligence, monst.gold, monst.hitpoints, monst.experience,
-    monst.arg, monst.awake, monst.moved);
+    monst.arg, monst.color, monst.awake, monst.moved);
 
   if (monst.inventory && monst.inventory.length > 0) {
     for (let index = 0; index < monst.inventory.length; index++) {

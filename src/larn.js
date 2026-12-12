@@ -52,7 +52,7 @@ async function play() {
   GOTW = PARAMS.gotw == `true`;
   amiga_mode = PARAMS.mode == `amiga`;
 
-  setGameConfig();
+  setGameConfig(); // before preferences, which customize it
 
   setSeed(computeSeed());
 
@@ -61,8 +61,6 @@ async function play() {
   localStorageSetObject('playerID', playerID);
 
   logname = localStorageGetObject('logname', logname);
-
-  setGameConfig(); // before preferences, which customize it
 
   loadPreferences();
 
