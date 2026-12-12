@@ -56,7 +56,7 @@ LocalScore.prototype.toString = function () {
 
 
 
-// dots:    + + + + @! + . . . . ~ . . . 
+// dots:    + + + + @! + . . . . ~ . . .
 // default: H 1 2 3 4 5 6 7 8 9 10 V1 V2 V3
 function getExploredLevels(dots) {
   let explored = ``;
@@ -142,7 +142,7 @@ function getStatString(score, addDate) {
   if (GOTW) {
     stats = stats.replaceAll(scoreGameID, 'dQw4w9WgXcQ');
   }
-  
+
   return stats;
 }
 
@@ -204,11 +204,13 @@ function loadScores(newScore, showWinners, showLosers) {
   R = getPref('retro_mode');
   O = getPref('original_objects');
   mazeMode = false;
-  amiga_mode = false;
   clear();
   lprcat(`Loading Scoreboard...\n`);
 
-  if (GAMEOVER) detachDisplay(); // stop using 80x24 grid, this is a pretty weird hack
+  if (GAMEOVER) {
+    amiga_mode = false;
+    detachDisplay(); // stop using 80x24 grid, this is a pretty weird hack
+  }
 
   dbQueryHighScores(newScore, showWinners, showLosers);
 
@@ -254,10 +256,10 @@ function showLocalScoreBoard(newScore, showWinners, showLosers, offset, message)
 
 
 
-const WINNER_HEADER_LARN = `     <b>Score   Difficulty   Winner                    Time Needed</b>                      `;
-const WINNER_HEADER_ULARN = `     <b>Score  Diff  Winner                    Class        Time Needed</b>                         `;
-const VISITOR_HEADER_LARN = `     <b>Score   Difficulty   Visitor                   Fate</b>                             `;
-const VISITOR_HEADER_ULARN = `     <b>Score  Diff  Visitor                   Class       Fate</b>                                 `;
+const WINNER_HEADER_LARN   = `     <b>Score   Difficulty   Winner                    Time Needed</b>                 `;
+const WINNER_HEADER_ULARN  = `     <b>Score  Diff   Winner                    Class        Time Needed</b>           `;
+const VISITOR_HEADER_LARN  = `     <b>Score  Diff   Visitor                   Fate</b>                               `;
+const VISITOR_HEADER_ULARN = `     <b>Score  Diff  Visitor                   Fate</b>                                `;
 
 
 let bound_exitscores; // for button callback comparison
@@ -346,15 +348,15 @@ function printScore(p) {
   let score;
   if (p.winner) {
     if (ULARN) {
-      score = `${padString(Number(p.score).toLocaleString(), 10)}  ${padString(`` + p.hardlev, 4)}  ${padString(p.who, -24)}  ${padString(p.character, -10)}  ${padString(`` + p.timeused, 5)} Mobuls`;
+      score = `${padString(Number(p.score).toLocaleString(), 10)}  ${padString(`` + p.hardlev, 4)}   ${padString(p.who, -24)}  ${padString(p.character, -10)}  ${padString(`` + p.timeused, 5)} Mobuls`;
     } else {
-      score = `${padString(Number(p.score).toLocaleString(), 10)}   ${padString(`` + p.hardlev, 10)}   ${padString(p.who, -25)}${padString(`` + p.timeused, 5)} Mobuls`;
+      score = `${padString(Number(p.score).toLocaleString(), 10)}   ${padString(`` + p.hardlev, 10)}   ${padString(p.who, -24)} ${padString(`` + p.timeused, 5)} Mobuls`;
     }
   } else {
     if (ULARN) {
-      score = `${padString(Number(p.score).toLocaleString(), 10)}  ${padString(`` + p.hardlev, 4)}  ${padString(p.who, -24)}  ${padString(p.character, -10)}  ${p.what} on ${p.level}`;
+      score = `${padString(Number(p.score).toLocaleString(), 10)}  ${padString(`` + p.hardlev, 4)}  ${padString(p.who, -24)}  ${p.what} on ${p.level}`;
     } else {
-      score = `${padString(Number(p.score).toLocaleString(), 10)}   ${padString(`` + p.hardlev, 10)}   ${padString(p.who, -25)} ${p.what} on ${p.level}`;
+      score = `${padString(Number(p.score).toLocaleString(), 10)}  ${padString(`` + p.hardlev, 4)}   ${padString(p.who, -24)}  ${p.what} on ${p.level}`;
     }
   }
   const endcode = GAMEOVER ? `<br>` : ``;
@@ -366,7 +368,7 @@ function printScore(p) {
   }
 
   // console.log(`score.js`, dofs, gameID, p.gameID, isNewScore, `${p.gameID}${addplus}`);
-  
+
   // use this to keep local players off the scoreboard
   // const local = !navigator.onLine || isLocal() || isFile();
 
@@ -438,13 +440,13 @@ function localWriteHighScore(newScore) {
     board = consolidateScoreboard(board);
     localStorageSetObject(boardname, board);
   } catch (error) {
-    console.error('localWriteHighScore():', error);    
+    console.error('localWriteHighScore():', error);
   }
 }
 
 
 
-// this is overkill, but there was a bug where there were multiple entries 
+// this is overkill, but there was a bug where there were multiple entries
 // for the same player, so this will clean that up
 function consolidateScoreboard(scores) {
   const bestScores = {};
