@@ -36,14 +36,14 @@ const tags = [
 
 
 function highlightText(str, color) {
-  if (!color) color = `lightgrey`;
+  if (!color) color = document.body.style.color;
   return `${START_MARK}${color}'>${str}${END_MARK}`;
 }
 
 
 
 function colorText(str, color) {
-  if (!color) color = `lightgrey`;
+  if (!color) color = document.body.style.color;
   return `${START_FONT}'${color}'>${str}${END_FONT}`;
 }
 

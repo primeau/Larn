@@ -104,7 +104,7 @@ The rules are as follows:\n\
   · You may play only once.\n\
   · Saving progress is forbidden.\n\
   · Wizard mode is strictly and severely forbidden.\n\
-  · The contest resets each Sunday (23:59 UTC).\n\
+  · The contest resets each Sunday (midnight UTC).\n\
 \n\
 I present this challenge because I despise you, and the opportunity to watch\n\
 you fail weekly delights me. I eagerly await your inevitable demise.\n\

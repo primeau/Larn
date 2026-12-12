@@ -13,8 +13,8 @@ function enableDevmode() {
     gameID = `devmode002`;
     setSeed(computeSeed());
 
-    ENABLE_RECORDING = false;
-    ENABLE_RECORDING_REALTIME = false;
+    ENABLE_RECORDING = false; debug(`turning off recording`);
+    ENABLE_RECORDING_REALTIME = false; debug(`turning off realtime recording`);
 
     enableDebug();
     eventToggleDebugWTW();

@@ -136,11 +136,11 @@ a:active {
 
 b,
 strong {
-    color: white;
+    color: var(--strong-color, white);
 }
 
 dim {
-    color: grey;
+    color: var(--dim-color, grey);
 }
 
 body {
@@ -169,7 +169,7 @@ div {
 }
 
 mark {
-    color: black;
+    color: var(--mark-color, black);
 }
 
 .button,
@@ -235,7 +235,6 @@ mark {
     -ms-user-select: none;
     user-select: none;
 }
-
 
 larn {
     white-space: pre;

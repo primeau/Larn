@@ -46,7 +46,7 @@ function blt() {
   try {
     recordFrame();
   } catch (error) {
-    console.error(`recordFrame() caught:`, error);    
+    console.error(`recordFrame() caught:`, error);
   }
 }
 
@@ -231,7 +231,7 @@ function onResize(event) {
   const vh = screenh / 100;
   const margin = Math.min(vw, vh);
   const helph = clamp(margin * 3, 20, 40);
-  
+
   const larn = document.getElementById(`LARN`);
   const directionButtons = document.getElementById(KEYPAD);
   const inventoryButtons = document.getElementById(ACTIONS);
@@ -241,8 +241,8 @@ function onResize(event) {
   const chastize = document.getElementById(`FOOTER`);
   const inventory = document.getElementById(`STATS`);
   const keyboard = document.getElementById(KEYBOARD);
-  
-  // 
+
+  //
   // DESKTOP
   //
   setSpriteWidthFromDimensions(screenw, screenh - helph, margin);
@@ -255,7 +255,7 @@ function onResize(event) {
   let contextBox = emptyBox;
   let invButtonsBox = emptyBox;
   let keyboardBox = emptyBox;
-  
+
   //
   // MOBILE
   //
@@ -266,12 +266,12 @@ function onResize(event) {
     // there is almost certainly a better way to do this, but I have wasted too much time already
     const buttonw = Math.max(60, getButtonWidth(`BUTTON_CANCEL`), getButtonWidth(`BUTTON_EXIT`), getButtonWidth(`BUTTON_CONTINUE`), getButtonWidth(`BUTTON_NEXT`), getButtonWidth(`BUTTON_PREVIOUS`), getButtonWidth(`BUTTON_INVENTORY_VIEW`), getButtonWidth(`BUTTON_BUGS`), getButtonWidth(`BUTTON_ENDGAME`), getButtonWidth(`BUTTON_ENTER_ENDGAME`));
     const buttonh = Math.max(20, getButtonHeight(`BUTTON_CANCEL`), getButtonHeight(`BUTTON_EXIT`), getButtonHeight(`BUTTON_CONTINUE`), getButtonHeight(`BUTTON_NEXT`), getButtonHeight(`BUTTON_PREVIOUS`), getButtonHeight(`BUTTON_INVENTORY_VIEW`), getButtonHeight(`BUTTON_BUGS`), getButtonHeight(`BUTTON_ENDGAME`), getButtonHeight(`BUTTON_ENTER_ENDGAME`));
-    
+
     if (isTablet() || isVertical()) {
       setSpriteWidthFromDimensions(screenw, screenh / 1.75, margin);
       larnBox = new Box(margin, margin, spriteWidth * 80, spriteWidth * 24 * 2);
       inventoryBox = getPref('side_inventory') ? new Box(larnBox.left + larnBox.width, larnBox.top, spriteWidth * 40, larnBox.height) : emptyBox;
-      
+
       const directionH  = isTablet() ? (buttonh + 2 * margin) * 4 : 40 * vw;
       directionBox = new Box(margin, larnBox.top + larnBox.height + margin * 2, directionH, directionH);
       runBox = new Box(screenw - margin, directionBox.top, directionH, directionH / 3);
@@ -279,7 +279,7 @@ function onResize(event) {
       keyboardBox = new Box(margin, margin + larnBox.top + larnBox.height + vh * 5, screenw - margin * 2, directionH);
       chastizeBox = game_started ? emptyBox : new Box(larnBox.left, keyboardBox.top - margin * 6, larnBox.width, helpBox.height);
       if (isPhone()) contextBox = new Box(margin, directionBox.top + directionBox.height + margin, directionH, 25 * vh);
-    } 
+    }
 
     if (isPhone() && isHorizontal()) {
       setSpriteWidthFromDimensions(58 * vw, 94 * vh, margin);
@@ -290,11 +290,11 @@ function onResize(event) {
       contextBox = new Box(margin, directionBox.top + directionBox.height + margin, directionBox.width, 25 * vh);
       keyboardBox = new Box(larnBox.left + larnBox.width + margin, margin + 10 + buttonh, screenw - larnBox.left - larnBox.width - margin * 2, screenh - margin - 10 - buttonh);
       chastizeBox = game_started ? emptyBox : new Box(larnBox.left, larnBox.top + larnBox.height, larnBox.width, 4);
-    } 
+    }
 
     invButtonsBox = new Box(screenw - (buttonw + 20) * 2, directionBox.top, (buttonw + 20) * 2, spriteWidth * 24 * 2);
 
-  } 
+  }
 
   if (directionButtons?.childElementCount === 0) directionBox = emptyBox;
   if (contextButtons?.childElementCount === 0) contextBox = emptyBox;
@@ -352,7 +352,7 @@ function setMode(amiga, retro, original) {
   gt = amiga_mode ? `>` : `&gt`;
 
   let fontFamily = retro ? `dos437` : `modern`;
-  let textColour = `lightgrey`;
+  let textColour = COLOR_SCHEMES[getPref('color_scheme')]?.fg ?? `lightgrey`;
   let letterSpacing = `normal`;
   let heightMultiple = 2;
 
@@ -539,15 +539,15 @@ function showcell(x, y) {
   } else if (player.AWARENESS > 0) {
     range = 3;
   }
-  
+
   const minx = vx(x - range);
   const maxx = vx(x + range);
   const miny = vy(y - range);
   const maxy = vy(y + range);
-  
+
   for (let j = miny; j <= maxy; j++) {
     for (let i = minx; i <= maxx; i++) {
-          setKnow(i, j, KNOWALL);
+      setKnow(i, j, KNOWALL);
     }
   }
 
@@ -570,7 +570,7 @@ function show1cell(x, y) {
 
 /*
     moveplayer(dir)
- 
+
     subroutine to move the player from one room to another
     returns false if can't move in that direction or hit a monster or on an object
     else returns true
@@ -893,7 +893,7 @@ function mouseLook(x, y) {
   } else {
     itemDescription = item.getDescription();
   }
-  
+
   if (monster) {
     const firstChar = monster.desc.charAt(0);
     const n = `aeiouAEIOU`.indexOf(firstChar) >= 0 ? `n` : ``;
@@ -904,7 +904,7 @@ function mouseLook(x, y) {
       monsterDescription += monster.toString();
     }
   }
-    
+
   if (getKnow(x, y) === KNOWNOT) {
     description = `a mystery`;
   } else if (x == player.x && y == player.y) {
