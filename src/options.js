@@ -675,26 +675,18 @@ function setMonsterNames(monsterString) {
 }
 
 function updateCustomMonsters(customList) {
-  // clear any old custom settings
-  monsterlist = ULARN ? deepClone(ULARN_monsterlist) : deepClone(LARN_monsterlist);
-  // restore back to Monster objects
-  for (const monster of monsterlist) {
-    Object.setPrototypeOf(monster, Monster.prototype);
-  }
+  const defaults = ULARN ? ULARN_monsterlist : LARN_monsterlist;
+  monsterlist.forEach((monster, i) => monster.desc = defaults[i].desc);
 
-  // Check if customList is iterable before attempting to iterate
-  if (!Array.isArray(customList)) {
-    return;
-  }
-
-  for (let customPair of customList) {
+  // stored names come from localStorage or savegames: skip malformed data rather than block the game
+  if (!Array.isArray(customList)) return;
+  for (const customPair of customList) {
     if (!Array.isArray(customPair) || customPair.length < 2) continue;
-    for (let monster of monsterlist) {
-      if (monster.char === customPair[0]) {
-        console.log(`renaming ${monster.desc} to '${customPair[1]}'`);
-        monster.desc = customPair[1].substring(0, 24);
-        break;
-      }
+    const [char, name] = customPair;
+    const monster = monsterlist.find((m) => m.char === char);
+    if (monster) {
+      console.log(`renaming ${monster.desc} to '${name}'`);
+      monster.desc = name;
     }
   }
 }

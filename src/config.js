@@ -22,8 +22,8 @@ function setGameConfig() {
 
     MAZES = COMMON_MAZES.concat(ULARN ? ULARN_MAZES : LARN_MAZES);
 
-    // MONSTERS
-    monsterlist = ULARN ? ULARN_monsterlist : LARN_monsterlist;
+    // MONSTERS: a working copy, so per-game changes (difficulty, names) leave the source table intact
+    monsterlist = (ULARN ? ULARN_monsterlist : LARN_monsterlist).map((monster) => Object.setPrototypeOf(deepClone(monster), Monster.prototype));
 
     // SPELLS
     splev = ULARN ? ULARN_splev : LARN_splev;

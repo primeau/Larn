@@ -58,6 +58,8 @@ async function play() {
   
   logname = localStorageGetObject('logname', logname);
 
+  setGameConfig(); // before preferences, which customize it
+
   loadPreferences();
   if (isMobile()) {
     // override defaults, yes do both on left click
@@ -65,8 +67,6 @@ async function play() {
     overridePref('travel_button', MOUSE_LEFT_CLICK);
   }
   if (GOTW) overridePref('no_intro', false); // game-of-the-week always shows intro
-
-  setGameConfig();
 
   document.title = GAMENAME;
 
