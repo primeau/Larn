@@ -209,6 +209,7 @@ function reportBug() {
 [Thanks for reporting a bug, please add as much info as you can here]
 
 ---- Other useful info ----:
+useragent:${navigator.userAgent}
 version:${VERSION}
 build:${BUILD}
 name:${logname}
@@ -222,12 +223,10 @@ mobileString: ${mobileString}
 phone:${isPhone()}
 screen dimensions:${window.screen.width},${window.screen.height}
 browser dimensions:${window.innerWidth},${window.innerHeight}
-
 GAMEOVER:${GAMEOVER}
 game_started:${game_started}
 mazeMode:${mazeMode}
 napping:${napping}
-
 showConfigButtons:${getPref('showConfigButtons')}
 original_objects:${getPref('original_objects')}
 keyboard_hints:${getPref('keyboard_hints')}
@@ -244,16 +243,13 @@ travel_button:${getPref('travel_button')}
 floor_char:${getPref('floor_char')}
 custom_monsters:${getPref('custom_monsters')}
 no_intro:${getPref('no_intro')}
-
 genocide:${genocide}
-
 debug_used:${debug_used}
 cheat:${cheat}
 level:${level}
 wizard:${wizard}
 gtime:${gtime}
 HARDGAME:${HARDGAME}
-
 lastmonst:${lastmonst}
 lastnum:${lastnum}
 hitflag:${hitflag}
@@ -267,9 +263,7 @@ prayed:${prayed}
 dropflag:${dropflag}
 rmst:${rmst}
 lasttime:${lasttime}
-
 bottomline:${player ? player.getBottomLine() : "NA"}
-useragent:${navigator.userAgent}
   `;
   // window.location.href = "mailto:mail@domain.tld"; // this opens in same window which would be bad
   var mailto_link = 'mailto:' + email + '?subject=' + subject + '&body=' + encodeURIComponent(body_message);

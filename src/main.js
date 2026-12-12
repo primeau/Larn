@@ -4,13 +4,13 @@
 
 /* create new game */
 function welcome() {
-  
+
   lprcat(helppages[0]);
 
   const nameString = `Welcome to ${GAMENAME}. Please enter your name [<b>${logname}</b>]: `;
   const chastize = `* Please use only one name to leave room on the scoreboard for others`;
   setDiv(`FOOTER`, chastize);
-  
+
   cursors();
   lprcat(nameString);
   blinken(nameString.length - 6, 24);
@@ -162,7 +162,7 @@ function sethard(hard) {
 
       //console.log(`${monster.char}: hp:${monster.hitpoints}, d:${monster.damage}, g:${monster.gold}, ac:${monster.armorclass}, x:${monster.experience}`);
     }
-}
+  }
 }
 
 
@@ -173,7 +173,7 @@ makeplayer()
 subroutine to create the player and the players attributes
 this is called at the beginning of a game and at no other time
 */
-function makeplayer(x, y) {
+function makeplayer() {
 
   /* much of this work has been moved elsewhere */
   // player = new Player();
@@ -181,8 +181,8 @@ function makeplayer(x, y) {
   /* always know cure dianthroritis */
   learnPotion(createObject(OPOTION, 21));
 
-  player.x = x || rnd(MAXX - 2);
-  player.y = y || rnd(MAXY - 2);
+  player.x = rnd(MAXX - 2);
+  player.y = rnd(MAXY - 2);
 
   recalc();
   changedWC = 0; // don't highlight AC & WC on game start
@@ -395,59 +395,17 @@ function setgender(genderpick) {
 
 
 async function startgame() {
-  let startx, starty, extraMessage;
+  let extraMessage;
+  let gotwData;
+
   if (GOTW) {
-
-    // uncomment to create new GOTW levels (see gotw.json)
-    // a special password is required to do this
-    // uploadGOTW(); return;
-
-    let gotwData = await downloadGOTW();
-    if (gotwData.status === 200) {
-      console.log(`startgame(): initializing gotw:`, gotwData.LEVELS.length);
-      loadLevels(gotwData.LEVELS);
-      startx = gotwData.player.x;
-      starty = gotwData.player.y;
-
-      player.LAMP = gotwData.player.LAMP;
-      player.WAND = gotwData.player.WAND;
-      player.SLAYING = gotwData.player.SLAYING;
-      player.NEGATESPIRIT = gotwData.player.NEGATESPIRIT;
-      player.CUBEofUNDEAD = gotwData.player.CUBEofUNDEAD;
-      player.NOTHEFT = gotwData.player.NOTHEFT;
-      player.TALISMAN = gotwData.player.TALISMAN;
-      player.HAND = gotwData.player.HAND;
-      player.ORB = gotwData.player.ORB;
-      player.ELVEN = gotwData.player.ELVEN;
-      player.SLASH = gotwData.player.SLASH;
-      player.BESSMANN = gotwData.player.BESSMANN;
-      player.SLAY = gotwData.player.SLAY;
-      player.VORPAL = gotwData.player.VORPAL;
-      player.STAFF = gotwData.player.STAFF;
-      player.PRESERVER = gotwData.player.PRESERVER;
-      player.PAD = gotwData.player.PAD;
-      player.ELEVUP = gotwData.player.ELEVUP;
-      player.ELEVDOWN = gotwData.player.ELEVDOWN;
-
-      extraMessage = `You have ${GOTWtimeLeft()} to finish this game`;
-    } else {    
-      GOTW = false;
-      if (gotwData.status === 451) {
-        extraMessage = `Count Endelford insists on only one attempt per week: switching to a normal game`;
-      } else if (gotwData.status === 404) {
-        extraMessage = `Count Endelford is still preparing this week's game: switching to a normal game`;
-      } else {
-        extraMessage = `Error fetching this week's game: switching to a normal game`;
-      }
-      const url = new URL(window.location.href);
-      url.searchParams.delete('gotw');
-      window.history.replaceState({}, document.title, url.toString());
-    }
+    gotwData = await setupGOTW();
+    extraMessage = gotwData.message;
   }
 
   initFS();
 
-  makeplayer(startx, starty); /*  make the character that will play  */
+  makeplayer(); /*  make the character that will play  */
 
   newcavelevel(0); /*  make the dungeon */
 
@@ -477,22 +435,7 @@ async function startgame() {
   return 1;
 }
 
-function GOTWtimeLeft() {
-  const now = new Date();
-  const nextSunday = new Date();
-  
-  // Set to next Sunday at midnight UTC
-  nextSunday.setUTCDate(now.getUTCDate() + (7 - now.getUTCDay()) % 7);
-  nextSunday.setUTCHours(23, 59, 59, 0);
-  const timeDiff = nextSunday.getTime() - now.getTime();
-  const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
-  const dayLabel = days === 1 ? `day` : `days`;
-  const hourLabel = hours === 1 ? `hour` : `hours`;
-  const minuteLabel = minutes === 1 ? `minute` : `minutes`;
-  return `${days} ${dayLabel}, ${hours} ${hourLabel}, and ${minutes} ${minuteLabel}`;
-}
+
 
 /*****************************************************************************/
 /*****************************************************************************/
@@ -567,7 +510,7 @@ function mainloop(e, key) {
   if (!MOVED_WORLD) moveworld();
 
   /* show stuff around the player */
-    showcell(player.x, player.y);
+  showcell(player.x, player.y);
 
   exploreHitflag |= hitflag; // not cleared here; run()/rest need it cleared at next mainloop start
 
@@ -595,7 +538,7 @@ function mainloop(e, key) {
 */
 /*
   12.5.3 - many interaction between HASTESELF, HASTEMONST, and half-speed monsters
-           were buggy and inconsistent. we are now using an 8-state monster movement model 
+           were buggy and inconsistent. we are now using an 8-state monster movement model
            using toggle flags instead of modulo.
 
            Monster speed is determined by two independent axes:
@@ -604,7 +547,7 @@ function mainloop(e, key) {
 
            "hasted monster" means HASTEMONST is active
            "slow monster"   means the individual monster isSlow()
-          
+
            State table (T1–T4 = player turns 1–4; each entry is net moves for a given monster):
              Player regular + monsters normal:        MOVE, MOVE, MOVE, MOVE   (1/turn)
              Player regular + monsters slow:          MOVE, SKIP, MOVE, SKIP   (1/2 turns)
@@ -625,7 +568,7 @@ function mainloop(e, key) {
  */
 function moveworld(passtime = true) {
 
-  /* 
+  /*
     we are in an event-driven system, and every key press triggers mainloop() which
     calls moveworld(). this is usually ok, but not after run(), player sleep, and
     a couple of hitbymagic cases
@@ -701,8 +644,8 @@ function run(dir) {
     if (hitflag == 1) {
       keepMoving = false;
     }
-      showcell(player.x, player.y);
-    }
+    showcell(player.x, player.y);
+  }
 
   if (moveNum > 0) {
     nomove = MOVED;
@@ -914,7 +857,7 @@ function wizardmode(password) {
           setItem(ix, --iy, wizitem);
       }
     }
-    
+
   } else {
     updateLog(`Sorry${period}`);
     return 1;

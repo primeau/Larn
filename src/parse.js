@@ -484,6 +484,7 @@ async function parse(e, key) {
     if (debug_used) updateLog(`  Debug`);
     if (wizard) updateLog(`  Wizard`);
     if (cheat) updateLog(`  Cheater`);
+    if (GOTW) updateLog(`  Game of the Week ${getISOYear(new Date())} #${getISOWeek(new Date())}`);
     return;
   }
 

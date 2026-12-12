@@ -92,18 +92,131 @@ async function uploadGOTWforDate(dateIn) {
 //
 //
 //
-async function downloadGOTW() {
+async function requestGOTW(version = `V1`) {
+  let returnData = { status: 555, message: `Unexpected error fetching this week's game: switching to a normal game` };
+
   try {
     // no filename given - the server decides what gotw file you are going to get
-    const response = await fetch(`${CF_BROADCAST_PROTOCOL}${CF_BROADCAST_HOST}/api/gotw/${GAMENAME.toLocaleLowerCase()},${logname},${playerID}`);
-    const data = await response.json();
-    data.status = response.status;
-    return data;
+    const response = await fetch(`${CF_BROADCAST_PROTOCOL}${CF_BROADCAST_HOST}/api/gotw/${GAMENAME.toLocaleLowerCase()},${encodeURIComponent(logname)},${playerID},${version}`);
+
+    if (version === `V1`) {
+      returnData = await response.json();
+      returnData.status = response.status;
+    }
+    if (version === `V2`) {
+      returnData = { status: response.status };
+    }
+
+    debug(`requestGOTW(): ${version} response:`, response.status);
+
+    if (response.status === 200) {
+      returnData.message = `  You have ${GOTWtimeLeft()} to finish this game`;
+    } else if (response.status === 451) {
+      returnData.message = `Count Endelford insists on only one attempt per week: switching to a normal game`;
+    } else if (response.status === 404) {
+      returnData.message = `Count Endelford is still preparing this week's game: switching to a normal game`;
+    } else {
+      returnData.message = `${response.status} error fetching this week's game: switching to a normal game`;
+    }
   } catch (error) {
-    console.error(`downloadGOTW(): Error downloading GOTW:`, error);
-    return { error: `Error downloading GOTW`, status: 500 };
+    console.error(`requestGOTW(): Error downloading GOTW:`, error);
   }
+  return returnData;
 }
+
+
+//
+//
+//
+// SET UP GOTW
+//
+//
+//
+async function setupGOTW() {
+
+    // uncomment to create new GOTW levels
+    // a special password is required to do this
+    // uploadGOTW(); return;
+
+    let gotwData = await requestGOTW(`V1`);
+
+    // pre ~2027: levels need to be download from the server
+    if (gotwData.status === 200) {
+      console.log(`downloaded game of the week with ${gotwData.LEVELS.length} levels`);
+      loadLevels(gotwData.LEVELS);
+      player.LAMP = gotwData.player.LAMP;
+      player.WAND = gotwData.player.WAND;
+      player.SLAYING = gotwData.player.SLAYING;
+      player.NEGATESPIRIT = gotwData.player.NEGATESPIRIT;
+      player.CUBEofUNDEAD = gotwData.player.CUBEofUNDEAD;
+      player.NOTHEFT = gotwData.player.NOTHEFT;
+      player.TALISMAN = gotwData.player.TALISMAN;
+      player.HAND = gotwData.player.HAND;
+      player.ORB = gotwData.player.ORB;
+      player.ELVEN = gotwData.player.ELVEN;
+      player.SLASH = gotwData.player.SLASH;
+      player.BESSMANN = gotwData.player.BESSMANN;
+      player.SLAY = gotwData.player.SLAY;
+      player.VORPAL = gotwData.player.VORPAL;
+      player.STAFF = gotwData.player.STAFF;
+      player.PRESERVER = gotwData.player.PRESERVER;
+      player.PAD = gotwData.player.PAD;
+      player.ELEVUP = gotwData.player.ELEVUP;
+      player.ELEVDOWN = gotwData.player.ELEVDOWN;
+
+    // now if the file isn't found we should use the v2 protocol
+  } else if (gotwData.status === 404) {
+
+      // we still need to register the game to see if we can play this week
+      gotwData = await requestGOTW(`V2`);
+
+      // generate levels
+      if (gotwData.status === 200) {
+        console.log(`setting up game of the week`);
+
+        // probably not needed, but belt-and-suspenders
+        // player = new Player();
+        LEVELS = new Array(MAXLEVEL + MAXVLEVEL);
+        EXPLORED_LEVELS = new Array(MAXLEVEL + MAXVLEVEL).fill(false); // cache needed for GOTW games
+        USED_MAZES = [];
+
+        for (let level = 0; level < MAXLEVEL + MAXVLEVEL; level++) {
+          newcavelevel(level);
+        }
+      }
+    }
+
+    if (gotwData.status !== 200) {
+      // gotwData.message is included from server
+      GOTW = false;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('gotw');
+      window.history.replaceState({}, document.title, url.toString());
+    }
+
+    return gotwData;
+}
+
+
+
+function GOTWtimeLeft() {
+  const now = new Date();
+  const nextSunday = new Date();
+
+  // Set to next Sunday at midnight UTC
+  nextSunday.setUTCDate(now.getUTCDate() + (7 - now.getUTCDay()) % 7);
+  nextSunday.setUTCHours(23, 59, 59, 0);
+  const timeDiff = nextSunday.getTime() - now.getTime();
+  const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+  const dayLabel = days === 1 ? `day` : `days`;
+  const hourLabel = hours === 1 ? `hour` : `hours`;
+  const minuteLabel = minutes === 1 ? `minute` : `minutes`;
+  return `${days} ${dayLabel}, ${hours} ${hourLabel}, and ${minutes} ${minuteLabel}`;
+}
+
+
 
 // totally duplicated in cf_tools.mjs
 function getGotwFilename(dateIn) {
@@ -111,6 +224,8 @@ function getGotwFilename(dateIn) {
   const year = getISOYear(date);
   return `${year}/${GAMENAME}_${getGotwLabel(date)}.json`.toLocaleLowerCase();
 }
+
+
 
 // totally duplicated in cf_tools.mjs
 function getGotwLabel(date) {
