@@ -62,6 +62,8 @@ async function play() {
 
   logname = localStorageGetObject('logname', logname);
 
+  setGameConfig(); // before preferences, which customize it
+
   loadPreferences();
 
   if (isMobile()) {
