@@ -64,9 +64,9 @@ const LARN_monsterlist = [
   new Monster(`f`, `forvalaka`,                     6,   2,  5,  0,  7,  0,    50,  280,    33,  `thistle`),
   // 34
   /*          CHAR         NAME                     LV   AC  DAM ATT INT GOLD  HP   EXP     ARG  COLOR */
-  new Monster(`l`, `lawless`,                       7,   7,  3,  0,  6,  0,    35,  80,     34,  `powderblue`),
+  new Monster(`l`, `lama nobe`,                     7,   7,  3,  0,  6,  0,    35,  80,     34,  `powderblue`),
   new Monster(`o`, `osequip`,                       7,   4,  3,  16, 4,  0,    35,  100,    35,  `lightgray`),
-  new Monster(`r`, `rothe`,                         7,   15, 5,  0,  3,  100,  50,  250,    36,  `sienna`),
+  new Monster(`r`, `riot`,                          7,   15, 5,  0,  3,  100,  50,  250,    36,  `sienna`),
   new Monster(`X`, `xorn`,                          7,   0,  6,  0,  13, 0,    60,  300,    37,  `brown`),
   new Monster(`V`, `vampire`,                       7,   3,  4,  6,  17, 0,    50,  1000,   38,  `slategray`),
   new Monster(`I`, `invisible stalker`,             7,   3,  6,  0,  5,  0,    50,  350,    39,  `lightgray`),
@@ -217,6 +217,7 @@ const LAWLESS = 34;
 const LAMANOBE = 34;
 const OSEQUIP = 35;
 const ROTHE = 36;
+const RIOT = 36;
 const XORN = 37;
 const VAMPIRE = 38;
 const INVISIBLESTALKER = 39;

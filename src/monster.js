@@ -204,6 +204,7 @@ Monster.prototype = {
       case TROGLODYTE:
       case TROLL:
       case ROTHE:
+      case RIOT:
       case VIOLETFUNGI:
       case PLATINUMDRAGON:
       case GNOMEKING:
@@ -549,6 +550,7 @@ function createmonster(mon) {
     monster.awake = false;
     switch (mon) {
       case ROTHE:
+      case RIOT:
       case POLTERGEIST:
       case VAMPIRE:
         monster.awake = true;
