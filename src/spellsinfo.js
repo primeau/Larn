@@ -1,9 +1,49 @@
 'use strict';
 
-
 /************************************************/
 /* never, ever, never use a code formatter here */
 /************************************************/
+
+const PRO = 0;
+const MLE = 1;
+const DEX = 2;
+const SLE = 3;
+const CHM = 4;
+const SSP = 5;
+const WEB = 6;
+const STR = 7;
+const ENL = 8;
+const HEL = 9;
+const CBL = 10;
+const CRE = 11;
+const PHA = 12;
+const INV = 13;
+const BAL = 14;
+const CLD = 15;
+const PLY = 16;
+const CAN = 17;
+const HAS = 18;
+const CKL = 19;
+const VPR = 20;
+const DRY = 21;
+const LIT = 22;
+const DRL = 23;
+const GLO = 24;
+const FLO = 25;
+const FGR = 26;
+const SCA = 27;
+const HLD = 28;
+const STP = 29;
+const TEL = 30;
+const MFI = 31;
+const MKW = 32;
+const SPH = 33;
+const GEN = 34;
+const SUM = 35;
+const WTW = 36;
+const ALT = 37;
+const PER = 38;
+
 
 
 /* The maximum spell num to be learnt from a book found on each dungeon level */
@@ -43,7 +83,7 @@ const spelname = [
   `invulnerability`,        `flood`,            `finger of death`,
   `scare monster`,          `hold monster`,     `time stop`,
   `teleport away`,          `magic fire`,       `make wall`,
-  `sphere of annihilation`, `genocide`,         `summon demon`,     
+  `sphere of annihilation`, `genocide`,         `summon demon`,
   `walk through walls`,     `alter reality`,    `permanence`,
 ];
 
@@ -59,7 +99,7 @@ const spelname_short = [
   `invulnerable`,   `flood`,            `fgr of death`,
   `scare monst`,    `hold monster`,     `time stop`,
   `tel away`,       `magic fire`,       `make wall`,
-  `annihilation`,   `genocide`,         `summon demon`,     
+  `annihilation`,   `genocide`,         `summon demon`,
   `wall walk`,      `alt reality`,      `permanence`,
 ];
 
@@ -296,7 +336,7 @@ const LARN_spelweird = [
 
 
  // JRP i would love to use arrow functions here, but it's way too new of a feature
-var spelmes = [ 
+var spelmes = [
 /*  0 */ ``, /* spell has no effect on the monster */
 /*  1 */ function(monster) { return `the web had no effect on the ${monster}${period}`; },
 /*  2 */ function(monster) { return `the ${monster} changed shape to avoid the web${period}`; },
@@ -317,27 +357,6 @@ var spelmes = [
 /* 17 */ function(monster) { return `the demon is terrified of the ${monster}!`; },
 /* 18 */ function(monster) { return `the ${monster} loves fire and lightning!`; },
  ];
-
-
-
-const MLE = 1;
-const SLE = 3;
-const SSP = 5;
-const WEB = 6;
-const PHA = 12;
-const BAL = 14;
-const CLD = 15;
-const PLY = 16;
-const DRY = 21;
-const LIT = 22;
-const DRL = 23;
-const FGR = 26;
-const TEL = 30;
-const MKW = 32;
-const GEN = 34;
-const SUM = 35;
-const ALT = 37;
-const PER = 38;
 
 
 

@@ -159,49 +159,49 @@ function speldamage(x) {
   switch (x) {
     /* ----- LEVEL 1 SPELLS ----- */
 
-    case 0:
+    case PRO:
       /* protection field +2 */
       player.updateProtectionTime(250);
       return;
 
-    case 1:
+    case MLE:
       /* magic missile */
       prepare_direction_event(spell_magic_missile);
       return;
 
-    case 2:
+    case DEX:
       /* dexterity   */
       player.updateDexCount(400);
       return;
 
-    case 3:
+    case SLE:
       /* sleep */
       prepare_direction_event(spell_sleep);
       return;
 
-    case 4:
+    case CHM:
       /* charm monster */
       player.updateCharmCount(player.CHARISMA << 1);
       return;
 
-    case 5:
+    case SSP:
       /* sonic spear */
       prepare_direction_event(spell_sonic_spear);
       return;
 
       /* ----- LEVEL 2 SPELLS ----- */
 
-    case 6:
+    case WEB:
       /* web */
       prepare_direction_event(spell_web);
       return;
 
-    case 7:
+    case STR:
       /* strength */
       player.updateStrCount(150 + rnd(100));
       return;
 
-    case 8: {
+    case ENL: {
       /* enlightenment */
       let yl = Math.max(0, player.y - 5);
       let yh = Math.min(MAXY, player.y + 6);
@@ -213,28 +213,28 @@ function speldamage(x) {
       return;
     }
 
-    case 9:
+    case HEL:
       /* healing */
       player.raisehp(20 + (playerLev << 1));
       return;
 
-    case 10:
+    case CBL:
       /* cure blindness */
       if (player.BLINDCOUNT)
         player.BLINDCOUNT = 1;
       return;
 
-    case 11:
+    case CRE:
       /* create monster */
       createmonster(makemonst(level + 1) + 8);
       return;
 
-    case 12:
+    case PHA:
       /* phantasmal forces */
       prepare_direction_event(spell_phantasmal);
       return;
 
-    case 13:
+    case INV:
       /* invisibility */
       var amuletmodifier = 0;
       var amulet = isCarrying(OAMULET);
@@ -247,37 +247,37 @@ function speldamage(x) {
 
       /* ----- LEVEL 3 SPELLS ----- */
 
-    case 14:
+    case BAL:
       /* fireball */
       prepare_direction_event(spell_fireball);
       return;
 
-    case 15:
+    case CLD:
       /* cold */
       prepare_direction_event(spell_cold);
       return;
 
-    case 16:
+    case PLY:
       /* polymorph */
       prepare_direction_event(spell_polymorph);
       return;
 
-    case 17:
+    case CAN:
       /* cancellation */
       player.updateCancellation(5 + playerLev);
       return;
 
-    case 18:
+    case HAS:
       /* haste self */
       player.updateHasteSelf(7 + playerLev);
       return;
 
-    case 19:
+    case CKL:
       /* cloud kill */
       omnidirect(x, 30 + rnd(10), `gasps for air`);
       return;
 
-    case 20: {
+    case VPR: {
       /* vaporize rock */
       let xh = Math.min(player.x + 1, MAXX - 2);
       let yh = Math.min(player.y + 1, MAXY - 2);
@@ -331,34 +331,34 @@ function speldamage(x) {
 
     /* ----- LEVEL 4 SPELLS ----- */
 
-    case 21:
+    case DRY:
       /* dehydration */
       prepare_direction_event(spell_dry);
       return;
 
-    case 22:
+    case LIT:
       /* lightning */
       prepare_direction_event(spell_lightning);
       return;
 
-    case 23:
+    case DRL:
       /* drain life */
       prepare_direction_event(spell_drain);
       return;
 
-    case 24:
+    case GLO:
       /* globe of invulnerability */
       if (player.GLOBE == 0) player.setMoreDefenses(player.MOREDEFENSES + 10);
       player.GLOBE += 200;
       loseint();
       return;
 
-    case 25:
+    case FLO:
       /* flood */
       omnidirect(x, 32 + playerLev, `struggles for air in your flood!`);
       return;
 
-    case 26:
+    case FGR:
       /* finger of death */
       if (rnd(151) != 63) {
         prepare_direction_event(spell_finger);
@@ -372,7 +372,7 @@ function speldamage(x) {
 
       /* ----- LEVEL 5 SPELLS ----- */
 
-    case 27:
+    case SCA:
       /* scare monster */
       player.updateScareMonst(rnd(10) + playerLev);
       if (isCarrying(OHANDofFEAR)) {
@@ -380,34 +380,34 @@ function speldamage(x) {
       }
       return;
 
-    case 28:
+    case HLD:
       /* hold monster */
       player.updateHoldMonst(rnd(10) + playerLev);
       return;
 
-    case 29:
+    case STP:
       /* time stop */
       player.updateTimeStop(rnd(20) + (playerLev << 1));
       return;
 
-    case 30:
+    case TEL:
       /* teleport away */
       prepare_direction_event(spell_teleport);
       return;
 
-    case 31:
+    case MFI:
       /* magic fire */
       omnidirect(x, 35 + rnd(10) + playerLev, `cringes from the flame`);
       return;
 
       /* ----- LEVEL 6 SPELLS ----- */
 
-    case 32:
+    case MKW:
       /* make wall */
       prepare_direction_event(spell_makewall);
       return;
 
-    case 33:
+    case SPH:
       /* sphere of annihilation */
       if (!isCarrying(OSPHTALISMAN) && (rnd(23) == 5)) {
         beep();
@@ -420,7 +420,7 @@ function speldamage(x) {
       prepare_direction_event(spell_sphere);
       return;
       //
-    case 34:
+    case GEN:
       /* genocide */
       updateLog(`Genocide what monster? `);
       setCharCallback(genmonst);
@@ -429,7 +429,7 @@ function speldamage(x) {
       loseint();
       return;
 
-    case 35: {
+    case SUM: {
       /* summon demon */
       if (rnd(100) > 30) {
         prepare_direction_event(spell_summon);
@@ -445,12 +445,12 @@ function speldamage(x) {
       return;
     }
 
-    case 36:
+    case WTW:
       /* walk through walls */
       player.updateWTW(rnd(10) + 5);
       return;
 
-    case 37: {
+    case ALT: {
       /* alter reality */
       var savemon = [];
       var saveitm = [];
@@ -509,7 +509,7 @@ function speldamage(x) {
       return;
     }
 
-    case 38:
+    case PER:
       /* permanence */
       adjtime(-99999);
       if (!wizard)

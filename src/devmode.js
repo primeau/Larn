@@ -47,7 +47,6 @@ function enableDevmode() {
 
     // learnSpell(`cld`);
 
-    // take(createObject(OPOTION, 21));
     // take(createObject(OCOOKIE));
 
     // take(createObject(OSPHTALISMAN));
@@ -83,7 +82,7 @@ function enableDevmode() {
     // revealLevel();
 
     // winner:
-    // take(createObject(OPOTION, 21));
+    // take(createObject(OPOTION, CURE_DIANTHRORITIS));
     // gtime = 50001; // out of time
 
 }

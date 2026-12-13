@@ -1,5 +1,31 @@
 'use strict';
 
+const SLEEP = 0;
+const HEALING = 1;
+const RAISE_LEVEL = 2;
+const INCREASE_ABILITY = 3;
+const WISDOM = 4;
+const STRENGTH = 5;
+const CHARISMA = 6;
+const DIZZINESS = 7;
+const INTELLIGENCE = 8;
+const OBJECT_DETECTION = 9;
+const MONSTER_DETECTION = 10;
+const FORGETFULNESS = 11;
+const WATER = 12;
+const BLINDNESS = 13;
+const CONFUSION = 14;
+const HEROISM = 15;
+const STURDINESS = 16;
+const GIANT_STRENGTH = 17;
+const FIRE_RESISTANCE = 18;
+const TREASURE_FINDING = 19;
+const INSTANT_HEALING = 20;
+const CURE_DIANTHRORITIS = 21;
+const POISON = 22;
+const SEE_INVISIBLE = 23;
+
+
 
 function isKnownPotion(item, tempPlayer) {
   if (!tempPlayer) tempPlayer = player;
@@ -25,13 +51,13 @@ function isBadPotion(potion) {
   if (!potion) return false;
   if (potion.matches(OPOTION)) {
     if (!isKnownPotion(potion)) return false; // only bad if known
-    if (potion.arg == 0 // sleep
-      || potion.arg == 7 // dizziness 
-      || potion.arg == 11 // forgetfulness 
-      || potion.arg == 12 // water 
-      || potion.arg == 13 // blindness 
-      || potion.arg == 14 // confusion
-      || potion.arg == 22 // poison
+    if (potion.arg === SLEEP
+      || potion.arg === DIZZINESS
+      || potion.arg === FORGETFULNESS
+      || potion.arg === WATER
+      || potion.arg === BLINDNESS
+      || potion.arg === CONFUSION
+      || potion.arg === POISON
     ) {
       return true;
     }
@@ -76,8 +102,7 @@ function quaffpotion(potion, set_known) {
   var printMessage = !ULARN;
 
   switch (potion.arg) {
-    case 0:
-      /* sleep */
+    case SLEEP:
       updateLog(`  You fall asleep. . .`);
       var sleeplen = rnd(11) - (player.CONSTITUTION >> 2) + 2;
       while (--sleeplen > 0) {
@@ -87,8 +112,7 @@ function quaffpotion(potion, set_known) {
       updateLog(`  You woke up!`);
       break;
 
-    case 1:
-      /* healing */
+    case HEALING:
       if (player.HP == player.HPMAX) {
         player.raisemhp(1);
       } else {
@@ -97,15 +121,13 @@ function quaffpotion(potion, set_known) {
       updateLog(`  You feel better${period}`);
       break;
 
-    case 2:
-      /* raise level */
+    case RAISE_LEVEL:
       updateLog(`  Suddenly, you feel much more skillful!`);
       player.raiselevel();
       player.raisemhp(1);
       break;
 
-    case 3:
-      /* increase ability */
+    case INCREASE_ABILITY:
       switch (rund(6)) {
         case 0:
           player.setStrength(player.STRENGTH + 1);
@@ -129,22 +151,18 @@ function quaffpotion(potion, set_known) {
       updateLog(`  You feel strange for a moment${period}`);
       break;
 
-    case 4:
-      /* wisdom */
+    case WISDOM:
       player.setWisdom(player.WISDOM + rnd(2));
       updateLog(`  You feel more self confident!`);
       break;
 
-      // ZYSZDLKGJ
-
-    case 5:
-      /* strength */
+    case STRENGTH:
       /*
       v12.4.5 - HERO fix part 1 of 2
                 a strength potion should always restore back to the base strength
                 for a character class. for example, an adventurer (base 12 strength)
                 with 5 strength:
-                - quaff HERO:     STR = 16 (5 + 11)  
+                - quaff HERO:     STR = 16 (5 + 11)
                 - quaff STRENGTH: STR = 23 (12 + 11)
                 - HERO wears off: STR = 13 (23 - 10)
       */
@@ -152,7 +170,7 @@ function quaffpotion(potion, set_known) {
         player.setStrength(player.STRENGTH - 11);
       }
 
-      /* 12.5.0 - don't bump to 12 for ularn, use default starting strength 
+      /* 12.5.0 - don't bump to 12 for ularn, use default starting strength
                   for the character class
       */
       player.setStrength(Math.max(player.START_STRENGTH, player.STRENGTH + 1));
@@ -164,28 +182,24 @@ function quaffpotion(potion, set_known) {
       updateLog(`  Wow! You feel great!`);
       break;
 
-    case 6:
-      /* charisma */
+    case CHARISMA:
       player.setCharisma(player.CHARISMA + 1);
       if (ULARN) updateLog(`  You feel charismatic!`);
       else updateLog(`  Your charm went up by one!`);
       break;
 
-    case 7:
-      /* dizziness */
+    case DIZZINESS:
       player.setStrength(player.STRENGTH - 1);
       updateLog(`  You become dizzy!`);
       break;
 
-    case 8:
-      /* intelligence */
+    case INTELLIGENCE:
       player.setIntelligence(player.INTELLIGENCE + 1);
       if (ULARN) updateLog(`  You feel clever!`);
       else updateLog(`  Your intelligence went up by one!`);
       break;
 
-    case 9:
-      /* object detection */
+    case OBJECT_DETECTION:
       updateLog(`  You sense the presence of objects!`);
       //nap(1000);
       if (player.BLINDCOUNT > 0)
@@ -203,8 +217,7 @@ function quaffpotion(potion, set_known) {
         }
       break;
 
-    case 10:
-      /* monster detection */
+    case MONSTER_DETECTION:
       if (printMessage) updateLog(`  You detect the presence of monsters!`);
       //nap(1000);
       if (player.BLINDCOUNT > 0)
@@ -219,8 +232,7 @@ function quaffpotion(potion, set_known) {
         }
       break;
 
-    case 11:
-      /* potion of forgetfulness */
+    case FORGETFULNESS:
       updateLog(`  You stagger for a moment...`);
       for (let i = 0; i < MAXX; i++)
         for (let j = 0; j < MAXY; j++) {
@@ -229,25 +241,21 @@ function quaffpotion(potion, set_known) {
         }
       break;
 
-    case 12:
-      /* water */
+    case WATER:
       if (printMessage) updateLog(`  This potion has no taste to it${period}`);
       break;
 
-    case 13:
-      /* blindness */
+    case BLINDNESS:
       player.BLINDCOUNT += 500;
       updateLog(`  You can't see anything!`);
       break;
 
-    case 14:
-      /* confusion */
+    case CONFUSION:
       player.CONFUSE += 20 + rnd(9);
       updateLog(`  You feel confused${period}`);
       break;
 
-    case 15:
-      /* heroism */
+    case HEROISM:
       if (player.HERO == 0) {
         player.setStrength(player.STRENGTH + 11);
         player.setIntelligence(player.INTELLIGENCE + 11);
@@ -260,15 +268,13 @@ function quaffpotion(potion, set_known) {
       updateLog(`  WOW!!! You feel Super-fantastic!!!`);
       break;
 
-    case 16:
-      /* sturdiness */
+    case STURDINESS:
       player.setConstitution(player.CONSTITUTION + 1);
       if (ULARN) updateLog(`  You feel healthier!`);
       else updateLog(`  You have a greater intestinal constitude!`);
       break;
 
-    case 17:
-      /* giant strength */
+    case GIANT_STRENGTH:
       if (player.GIANTSTR == 0) {
         changedSTR = millis();
       }
@@ -276,14 +282,12 @@ function quaffpotion(potion, set_known) {
       updateLog(`  You now have incredibly bulging muscles!!!`);
       break;
 
-    case 18:
-      /* fire resistance */
+    case FIRE_RESISTANCE:
       player.updateFireResistance(1000);
       updateLog(`  You feel a chill run up your spine!`);
       break;
 
-    case 19:
-      /* treasure finding */
+    case TREASURE_FINDING:
       updateLog(`  You feel greedy . . .`);
       //nap(1000);
       if (player.BLINDCOUNT > 0)
@@ -298,26 +302,22 @@ function quaffpotion(potion, set_known) {
         }
       break;
 
-    case 20:
-      /* instant healing */
+    case INSTANT_HEALING:
       player.raisehp(player.HPMAX - player.HP);
       if (ULARN) removecurse(false);
       updateLog(`  You feel all better now!`);
       break;
 
-    case 21:
-      /* cure dianthroritis */
+    case CURE_DIANTHRORITIS:
       updateLog(`  You don't seem to be affected${period}`);
       break;
 
-    case 22:
-      /* poison */
+    case POISON:
       player.HALFDAM += 200 + rnd(200);
       updateLog(`  You feel a sickness engulf you${period}`);
       break;
 
-    case 23:
-      /* see invisible */
+    case SEE_INVISIBLE:
       player.SEEINVISIBLE += rnd(1000) + 400;
       updateLog(`  You feel your vision sharpen${period}`);
       break;

@@ -1,5 +1,31 @@
 'use strict';
 
+const ENCHANT_ARMOR = 0;
+const ENCHANT_WEAPON = 1;
+const ENLIGHTENMENT = 2;
+const BLANK_PAPER = 3;
+const CREATE_MONSTER = 4;
+const CREATE_ARTIFACT = 5;
+const AGGRAVATE_MONSTERS = 6;
+const TIME_WARP = 7;
+const TELEPORTATION = 8;
+const EXPANDED_AWARENESS = 9;
+const HASTE_MONSTERS = 10;
+const MONSTER_HEALING = 11;
+const SPIRIT_PROTECTION = 12;
+const UNDEAD_PROTECTION = 13;
+const STEALTH = 14;
+const MAGIC_MAPPING = 15;
+const HOLD_MONSTERS = 16;
+const GEM_PERFECTION = 17;
+const SPELL_EXTENSION = 18;
+const IDENTIFY = 19;
+const REMOVE_CURSE = 20;
+const ANNIHILATION = 21;
+const PULVERIZATION = 22;
+const LIFE_PROTECTION = 23;
+
+
 
 function isKnownScroll(item, tempPlayer) {
   if (!tempPlayer) tempPlayer = player;
@@ -41,11 +67,11 @@ function isBadScroll(scroll) {
   if (!scroll) return false;
   if (scroll.matches(OSCROLL)) {
     if (!isKnownScroll(scroll)) return false; // only bad if known
-    if (scroll.arg == 3 // blank paper 
-      || scroll.arg == 4 // create monster 
-      || scroll.arg == 6 // aggravate monsters 
-      || scroll.arg == 10 // haste monster
-      || scroll.arg == 11 // monster healing 
+    if (scroll.arg === BLANK_PAPER
+      || scroll.arg === CREATE_MONSTER
+      || scroll.arg === AGGRAVATE_MONSTERS
+      || scroll.arg === HASTE_MONSTERS
+      || scroll.arg === MONSTER_HEALING
     ) {
       return true;
     }
@@ -68,18 +94,15 @@ function read_scroll(scroll) {
   var printMessage = !ULARN;
 
   switch (scroll.arg) {
-    case 0:
-      /* enchant armor */
+    case ENCHANT_ARMOR:
       enchantarmor(ENCH_SCROLL);
       break;
 
-    case 1:
-      /* enchant weapon */
+    case ENCHANT_WEAPON:
       enchweapon(ENCH_SCROLL);
       break;
 
-    case 2:
-      /* enlightenment */
+    case ENLIGHTENMENT:
       if (printMessage) updateLog(`  You have been granted enlightenment!`);
       var yh = Math.min(player.y + 7, MAXY);
       var xh = Math.min(player.x + 25, MAXX);
@@ -91,30 +114,25 @@ function read_scroll(scroll) {
       //draws(xl, xh, yl, yh);
       break;
 
-    case 3:
-      /* blank paper */
+    case BLANK_PAPER:
       if (printMessage) updateLog(`  This scroll seems to be blank${period}`);
       break;
 
-    case 4:
-      /* this one creates a monster */
+    case CREATE_MONSTER:
       createmonster(makemonst(level + 1));
       break;
 
-    case 5:
-      /* create artifact */
+    case CREATE_ARTIFACT:
       dropItemNearPlayer(createRandomItem(level), SCATTER);
       if (rnd(101) < 8) dropItemNearPlayer(createRandomItem(level), SCATTER); // chance for 2 items
       break;
 
-    case 6:
-      /* aggravate monsters */
+    case AGGRAVATE_MONSTERS:
       if (printMessage) updateLog(`  Something isn't right...`);
       player.AGGRAVATE += 800;
       break;
 
-    case 7:
-      /* time warp */
+    case TIME_WARP:
       var warpTime = (rnd(1000) - 850);
       gtime += warpTime;
       if (ULARN && gtime < 0) gtime = 0;
@@ -128,26 +146,22 @@ function read_scroll(scroll) {
       adjtime(warpTime); /* adjust time for time warping */
       break;
 
-    case 8:
-      /* teleportation */
+    case TELEPORTATION:
       oteleport(0, printMessage ? `  Your surroundings change${period}` : null);
       break;
 
-    case 9:
-      /* expanded awareness */
+    case EXPANDED_AWARENESS:
       if (printMessage) updateLog(`  You feel extra alert${period}`);
       player.AWARENESS += 1800;
       break;
 
-    case 10:
-      /* haste monster */
+    case HASTE_MONSTERS:
       if (ULARN) updateLog(`  You feel nervous${period}`);
       else updateLog(`  Something isn't right...`);
       player.HASTEMONST += rnd(55) + 12;
       break;
 
-    case 11:
-      /* monster healing */
+    case MONSTER_HEALING:
       if (ULARN) updateLog(`  You feel uneasy${period}`);
       else updateLog(`  Something isn't right...`);
       for (let j = 0; j < MAXY; j++) {
@@ -160,34 +174,28 @@ function read_scroll(scroll) {
       }
       break;
 
-    case 12:
-      /* spirit protection */
+    case SPIRIT_PROTECTION:
       player.updateSpiritPro(300 + rnd(200));
       break;
 
-    case 13:
-      /* undead protection */
+    case UNDEAD_PROTECTION:
       player.updateUndeadPro(300 + rnd(200));
       break;
 
-    case 14:
-      /* stealth */
+    case STEALTH:
       player.updateStealth(250 + rnd(250));
       break;
 
-    case 15:
-      /* magic mapping */
+    case MAGIC_MAPPING:
       if (printMessage) updateLog(`  You have been granted enlightenment!`);
       revealLevel();
       break;
 
-    case 16:
-      /* hold monster */
+    case HOLD_MONSTERS:
       player.updateHoldMonst(30);
       break;
 
-    case 17:
-      /* gem perfection */
+    case GEM_PERFECTION:
       if (printMessage) updateLog(`  You feel someone eyeing your belongings${period}`);
       for (let i = 0; i < 26; i++) {
         let item = player.inventory[i];
@@ -198,8 +206,7 @@ function read_scroll(scroll) {
       }
       break;
 
-    case 18:
-      /* spell extension */
+    case SPELL_EXTENSION:
       if (printMessage) updateLog(`  You feel a twitch at the base of your skull${period}`);
       player.updateCharmCount(player.CHARMCOUNT);
       player.updateTimeStop(player.TIMESTOP);
@@ -215,8 +222,7 @@ function read_scroll(scroll) {
       player.GLOBE <<= 1;
       break;
 
-    case 19:
-      /* identify */
+    case IDENTIFY:
       if (printMessage) updateLog(`  You feel someone eyeing your belongings${period}`);
       for (let i = 0; i < player.inventory.length; i++) {
         let item = player.inventory[i];
@@ -229,18 +235,15 @@ function read_scroll(scroll) {
       }
       break;
 
-    case 20:
-      /* remove curse */
+    case REMOVE_CURSE:
       removecurse(printMessage);
       break;
 
-    case 21:
-      /* scroll of annihilation */
+    case ANNIHILATION:
       annihilate();
       break;
 
-    case 22:
-      /* pulverization */
+    case PULVERIZATION:
       var pulverize_message = function (monster) {
         return `  The ray hits the ${monster}${period}`;
       }
@@ -250,8 +253,7 @@ function read_scroll(scroll) {
       prepare_direction_event(scroll_pulverize);
       break;
 
-    case 23:
-      /* life protection */
+    case LIFE_PROTECTION:
       if (printMessage) updateLog(`  You sense a benign presence${period}`);
       player.LIFEPROT++;
       break;
