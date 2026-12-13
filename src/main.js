@@ -480,6 +480,7 @@ function mainloop(e, key) {
   MOVED_WORLD = false;
   exploreHitflag |= hitflag; // keep the stale hit (e.g. from exitspell) for explore code
   hitflag = 0;
+  dropflag = 0; /* don't show it just dropped an item */
 
   parse(e, key);
 
@@ -503,8 +504,6 @@ function mainloop(e, key) {
   /* see if there is an object here. */
   if (dropflag == 0) {
     lookforobject(true, getPref('auto_pickup'));
-  } else {
-    dropflag = 0; /* don't show it just dropped an item */
   }
 
   if (!MOVED_WORLD) moveworld();
