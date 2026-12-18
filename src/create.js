@@ -120,7 +120,7 @@ function cannedlevel(depth) {
           setItem(x, y, OWALL);
           break;
         case 'D':
-          setItem(x, y, createObject(OCLOSEDDOOR, rnd(30)));
+          setItem(x, y, createObject(DEBUG_OPEN_DOORS ? OOPENDOOR : OCLOSEDDOOR, rnd(30)));
           break;
         case '-':
           setItem(x, y, createRandomItem(depth + 1));
@@ -338,14 +338,14 @@ function troom(lv, xsize, ysize, tx, ty, glyph) {
       /* on horizontal walls */
       i = tx + rund(xsize);
       j = ty + (ysize - 1) * rund(2);
-      setItem(i, j, createObject(OCLOSEDDOOR, glyph));
+      setItem(i, j, createObject(DEBUG_OPEN_DOORS ? OOPENDOOR : OCLOSEDDOOR, glyph));
       break;
 
     case 2:
       /* on vertical walls */
       i = tx + (xsize - 1) * rund(2);
       j = ty + rund(ysize);
-      setItem(i, j, createObject(OCLOSEDDOOR, glyph));
+      setItem(i, j, createObject(DEBUG_OPEN_DOORS ? OOPENDOOR : OCLOSEDDOOR, glyph));
       break;
   }
 

@@ -30,8 +30,8 @@ const EXPLORE_PICKUP_GOLD = 1;
 const EXPLORE_PICKUP_GOOD = 2;
 const EXPLORE_PICKUP_ALL = 3;
 
-const exploreHPOptions = [`Stop when hit`, `100%`, `75%`, `50%`, `25%`, `Fight to the Death`];
-const EXPLORE_HP_ANY_HIT = 0;
+const exploreHPOptions = [`Stop when attacked`, `100%`, `75%`, `50%`, `25%`, `Fight to the Death`];
+const EXPLORE_HP_ATTACKED = 0;
 const EXPLORE_HP_100 = 1;
 const EXPLORE_HP_75 = 2;
 const EXPLORE_HP_50 = 3;
@@ -252,7 +252,7 @@ const PREFS = {
                       display() { return exploreFightOptions[this.value]; },
                       action() { setPref('explore_fight', (this.value + 1) % exploreFightOptions.length); drawExploreModeWindow(); return 0; } },
   explore_hp_limit: { key: 'explore_hp_limit', context: ['explore'],
-                      hotkey: 'L', label: 'Low HP Limit', def: EXPLORE_HP_ANY_HIT, value: EXPLORE_HP_ANY_HIT,
+                      hotkey: 'L', label: 'Low HP Limit', def: EXPLORE_HP_ATTACKED, value: EXPLORE_HP_ATTACKED,
                       get() { return this.value; },
                       set(v) { this.value = v; },
                       display() { return exploreHPOptions[this.value]; },

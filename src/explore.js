@@ -2,8 +2,6 @@
 
 // The MazeExplorer that is currently running.
 let activeExplorer = null;
-// Flag for if the player has been hit while exploring
-let exploreHitflag = 0;
 // Number of manual player inputs since the start of the last auto-explore
 let playerInputCount = 0;
 // Async function to be run after autoexplore blocking callback
@@ -164,6 +162,8 @@ const MazeExplorer = {
       // Stop if a seen monster is next to the player or the next step along the path
       const monsters = this.monstersAdjacentTo(player.x, player.y);
       const monstersAhead = this.monstersAdjacentTo(nextPos.x, nextPos.y);
+      // if (monsters.length > 0) console.log(`monsters`, `(${player.x}, ${player.y})`, monsters.map((m) => m.desc));
+      // if (monstersAhead.length > 0) console.log(`ahead`,`(${nextPos.x}, ${nextPos.y})`, monstersAhead.map((m) => m.desc));
       for (const monster of [...monsters, ...monstersAhead]) {
         if (this.shouldStopForMonster(monster)) {
           return { result: false, message: `  Stopped exploring (monster nearby)` };
@@ -206,10 +206,9 @@ const MazeExplorer = {
       if ((player.x !== nextPos.x || player.y !== nextPos.y) && !fight) {
         return { result: false, message: `  Stopped exploring (position changed or blocked)` };
       }
-      if (getPref('explore_hp_limit') === EXPLORE_HP_ANY_HIT && exploreHitflag == 1) {
+      if (getPref('explore_hp_limit') === EXPLORE_HP_ATTACKED && hitflag == 1) {
         return { result: false, message: `  Stopped exploring (monster attack)` };
       }
-      exploreHitflag = 0;
       // too low on HP
       if (getPref('explore_hp_limit') === EXPLORE_HP_25 && player.HP < player.HPMAX / 4) {
         return { result: false, message: `  Stopped exploring (HP below 25%)` };
@@ -265,8 +264,11 @@ const MazeExplorer = {
     if (getPref('explore_fight') === EXPLORE_FIGHT_NONE) {
       return true;
     } else if (getPref('explore_fight') === EXPLORE_FIGHT_BASIC) {
-      // simple means anything with a special attack, gelatinous cube, or ularn metamorph
-      return (monster.attack > 0 || monster.matches(CUBE) || ULARN && monster.matches(METAMORPH));
+      const scaryMonster = monster.attack > 0 ||                // has a special attack
+                           monster.isDemon() ||                 // demon!
+                           monster.matches(CUBE) ||             // gelatinous cube
+                           ULARN && monster.matches(METAMORPH); // ularn metamorph
+      return (scaryMonster);
     } else if (getPref('explore_fight') === EXPLORE_FIGHT_ALL) {
       return false;
     } else {
@@ -317,7 +319,6 @@ const MazeExplorer = {
    */
   explore: async function () {
     activeExplorer = this;
-    exploreHitflag = 0;
     playerInputCount = 0;
     let stepResult = { result: false };
 

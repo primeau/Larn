@@ -13,6 +13,7 @@ var DEBUG_PAINT = 0;
 var DEBUG_LPRCAT = 0;
 var DEBUG_LPRC = 0;
 var DEBUG_PROXIMITY = false;
+var DEBUG_OPEN_DOORS = false;
 
 var dofs = false; /* use fullstory */
 
@@ -418,5 +419,15 @@ function eventToggleDebugProximity() {
   debug_used = 1;
   DEBUG_PROXIMITY = !DEBUG_PROXIMITY;
   updateLog(`DEBUG: PROXIMITY: ${DEBUG_PROXIMITY}`);
+  paint();
+}
+
+
+
+function eventToggleDebugOpenDoors() {
+  nomove = NOMOVE;
+  debug_used = 1;
+  DEBUG_OPEN_DOORS = !DEBUG_OPEN_DOORS;
+  updateLog(`DEBUG: OPEN DOORS: ${DEBUG_OPEN_DOORS}`);
   paint();
 }

@@ -478,7 +478,6 @@ function mainloop(e, key) {
 
   nomove = MOVED;
   MOVED_WORLD = false;
-  exploreHitflag |= hitflag; // keep the stale hit (e.g. from exitspell) for explore code
   hitflag = 0;
   dropflag = 0; /* don't show it just dropped an item */
 
@@ -510,8 +509,6 @@ function mainloop(e, key) {
 
   /* show stuff around the player */
   showcell(player.x, player.y);
-
-  exploreHitflag |= hitflag; // not cleared here; run()/rest need it cleared at next mainloop start
 
   if (gtime >= 400 && gtime % 400 == 0) {
     saveGame(true);
@@ -669,12 +666,6 @@ function waitUntilRecovered() {
   let recovered_hp = !recovering_hp;
   let recovered_spells = !recovering_spells;
 
-  const item = itemAt(player.x, player.y);
-  if (item.isTrap()) {
-    updateLog(`You can't rest on a trap!`);
-    return;
-  }
-
   // Don't wait if already fully recovered
   while (recovering_hp || recovering_spells) {
     // Stop waiting if there is a nearby awake monster the player can see
@@ -691,6 +682,7 @@ function waitUntilRecovered() {
     // Wait one turn
     turns_waited++;
     moveworld();
+    lookforobject(false, false); // trigger invisible trap
 
     // Stop waiting when health or spells are fully recovered
     recovered_hp = player.HP == player.HPMAX;

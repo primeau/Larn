@@ -801,12 +801,12 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to OTELEPORTER case below!!! */
     lookforobject(do_ident, do_pickup);
-    // hitflag = 1; // cue to stop running?
   }
   //
   else if (item.matches(OTELEPORTER)) {
     //nap(2000);
     oteleport(0, `Zaaaappp!  You've been teleported!`);
+    hitflag = 1; // cue to stop running, resting
   }
   //
   else if (item.matches(OTRAPARROWIV)) {
@@ -817,7 +817,6 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to OTRAPARROW case below!!! */
     lookforobject(do_ident, do_pickup);
-    // hitflag = 1; // cue to stop running?
     return;
   }
   //
@@ -825,6 +824,7 @@ function lookforobject(do_ident, do_pickup) {
     updateLog(`You are hit by an arrow!`);
     lastnum = DIED_ARROW; /* shot by an arrow */
     player.losehp(rnd(10) + level);
+    hitflag = 1; // cue to stop running, resting
     return;
   }
   //
@@ -836,7 +836,6 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to ODARTRAP case below!!! */
     lookforobject(do_ident, do_pickup);
-    // hitflag = 1; // cue to stop running?
     return;
   }
   //
@@ -845,6 +844,7 @@ function lookforobject(do_ident, do_pickup) {
     lastnum = DIED_DART; /* hit by a dart */
     player.losehp(rnd(5));
     player.setStrength(player.STRENGTH - 1);
+    hitflag = 1; // cue to stop running, resting
     return;
   }
   //
@@ -856,7 +856,6 @@ function lookforobject(do_ident, do_pickup) {
     setKnow(player.x, player.y, KNOWALL);
     /* fall through to OTRAPDOOR case below!!! */
     lookforobject(do_ident, do_pickup);
-    // hitflag = 1; // cue to stop running?
     return;
   }
   //
@@ -879,6 +878,7 @@ function lookforobject(do_ident, do_pickup) {
     player.losehp(dmg);
     //nap(2000);
     newcavelevel(level + 1);
+    hitflag = 1; // cue to stop running, resting
     return;
   }
   //
