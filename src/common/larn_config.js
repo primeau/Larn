@@ -1,7 +1,7 @@
 'use strict';
 
 const VERSION = '12.5.4';
-const BUILD = '630';
+const BUILD = '631';
 
 // these must be set to false for production releases
 const ENABLE_DEVMODE = false; // see devmode.js

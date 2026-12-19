@@ -604,6 +604,12 @@ function moveplayer(dir) {
   const item = itemAt(k, m);
   const monster = monsterAt(k, m);
 
+  /* hit a monster -- do this before item check so we can hit demons on wall tiles */
+  if (monster) {
+    hitmonster(k, m);
+    return false;
+  }
+
   /* prevent the player from moving onto a wall, or a closed door when
      in command mode, unless the character has Walk-Through-Walls.
    */
@@ -615,12 +621,6 @@ function moveplayer(dir) {
   if (item.matches(OHOMEENTRANCE)) {
     newcavelevel(0);
     moveNear(OENTRANCE, false);
-    return false;
-  }
-
-  /* hit a monster */
-  if (monster) {
-    hitmonster(k, m);
     return false;
   }
 
@@ -880,8 +880,6 @@ function mouseLook(x, y) {
   const monster = monsterAt(x, y);
   const item = itemAt(x, y);
 
-  debug(`mouseLook(): (${x}, ${y})`);
-
   if (!item) return;
 
   let description = ``;
@@ -921,7 +919,7 @@ function mouseLook(x, y) {
     }
   }
 
-  updateLog(`It's ` + description + period);
+  updateLog(`It's ${description}${period}` + (debug ? ` (${x}, ${y})` : ``));
   paint();
 }
 
