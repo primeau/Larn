@@ -710,6 +710,9 @@ function waitUntilRecovered() {
   const s = turns_waited == 1 ? '' : 's';
   updateLog(`Rested for ${turns_waited} turn${s}${period}`);
   updateLog(`  ${stop_reason}`);
+
+  if (hitflag == 1) lookforobject(true, false); // what's there?
+
 }
 
 

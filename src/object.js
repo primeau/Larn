@@ -1020,6 +1020,7 @@ function opit() {
     player.losehp(damage);
     //nap(2000);
     newcavelevel(level + 1);
+    hitflag = 1; // hint to stop resting
   }
 }
 
