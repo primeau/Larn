@@ -864,11 +864,7 @@ function godirect(spnum, x, y, dx, dy, dam, delay, cshow, stroverride) {
 
   //debug(`${x}, ${y}: ${dam}`);
 
-  // clear the previous square
-  if (x != player.x || y != player.y) {
-    cursor(x + 1, y + 1);
-    lprc(itemAt(x, y).getChar());
-  }
+  clearCell(x, y); // clear cshow from previous square
 
   x += dx;
   y += dy;
@@ -903,6 +899,7 @@ function godirect(spnum, x, y, dx, dy, dam, delay, cshow, stroverride) {
   /* is there a monster there? */
   if (monster) {
     ifblind(x, y);
+    clearCell(x, y); // clear cshow from monster square
 
     /* cannot cast a missile spell at lucifer!! */
     if (ULARN && (monster.matches(LUCIFER) || (monster.isDemon() && rnd(100) < 10))) {
@@ -1019,10 +1016,24 @@ function godirect(spnum, x, y, dx, dy, dam, delay, cshow, stroverride) {
     blt(); // don't use paint() because it doesn't show missile trail
     setTimeout(godirect, delay, spnum, x, y, dx, dy, dam, delay, cshow, stroverride);
   } else {
+    clearCell(x, y);  // clear final cell
     exitspell();
     return;
   }
 
+}
+
+
+
+function clearCell(x, y) {
+  if (x === player.x && y === player.y) return;
+  cursor(x + 1, y + 1);
+  if (amiga_mode) {
+    lprc(``);
+  } else {
+    lprc(itemAt(x, y).getChar());
+  }
+  show1cell(x, y);
 }
 
 
