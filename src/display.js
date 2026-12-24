@@ -633,6 +633,10 @@ function moveplayer(dir) {
 
   lastpx = player.x;
   lastpy = player.y;
+
+  // clear player char from previous square for santa 'easter' egg
+  if (isXMas()) clearCell(lastpx, lastpy, false);
+
   player.x = k;
   player.y = m;
 

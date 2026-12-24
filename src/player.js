@@ -133,6 +133,7 @@ var Player = function Player() {
   this.hasPickedUpEye = false;
 
   this.getChar = function () {
+    if (isXMas()) return `<santa>🎅</santa>`;
     if (amiga_mode) return `${IMAGE_START}player${IMAGE_END}`;
     if (this.char) return this.char;
     if (getPref('retro_mode')) return `${START_BOLD}${colorText('@', 'white')}${END_BOLD}`;
@@ -362,7 +363,7 @@ var Player = function Player() {
       var startIntel = this.INTELLIGENCE;
       // our hero might lose < 10 intelligence when picking up the
       // hammer. we don't want them to get 10 back when dropping it.
-      // this can still be gamed with rings of intelligence, but 
+      // this can still be gamed with rings of intelligence, but
       // it's better than it was.
       if (pickup) {
         this.setIntelligence(this.INTELLIGENCE - 10);
@@ -797,9 +798,9 @@ Gold: ${pad(Number(this.GOLD).toLocaleString(), 1, changedGold)}            `;
     }
 
     /* 12.5.0 fix for ularn: potion of strength defaulted to min 12,
-              now default to the starting strength of the character 
+              now default to the starting strength of the character
     */
-    this.START_STRENGTH = this.STRENGTH; // ularn 
+    this.START_STRENGTH = this.STRENGTH; // ularn
 
     return selected;
   };
@@ -820,12 +821,12 @@ Gold: ${pad(Number(this.GOLD).toLocaleString(), 1, changedGold)}            `;
     else if (this.char_picked === `Rambo`) spellsknownbychar = 0;
 
     function count (arr) { return arr.filter(x => x != null).length; }
-  
+
     let pacifist = this.MONSTKILLED === 0;
     let illiterate = count(this.knownScrolls) === 0 && count(this.knownSpells) === spellsknownbychar;
     let thirsty = count(this.knownPotions) === 1;
     let spellbound = this.SPELLSCAST === 0;
-    
+
     let conductString = ``;
     const nl = inline ? ` ` : `\n`;
     if (pacifist) conductString += `pacifist${nl}`;

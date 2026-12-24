@@ -1025,8 +1025,8 @@ function godirect(spnum, x, y, dx, dy, dam, delay, cshow, stroverride) {
 
 
 
-function clearCell(x, y) {
-  if (x === player.x && y === player.y) return;
+function clearCell(x, y, skipPlayer = true) {
+  if (skipPlayer && x === player.x && y === player.y) return;
   cursor(x + 1, y + 1);
   if (amiga_mode) {
     lprc(``);

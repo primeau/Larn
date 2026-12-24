@@ -19,10 +19,10 @@ class Patch {
 // construct a frame from a patch
 function buildFrame(patch, frame) {
   let newFrame = new Frame();
-  
+
   // frame number
   newFrame.id = patch.id;
-  
+
   // timestamp
   newFrame.ts = patch.ts;
 
@@ -33,10 +33,10 @@ function buildFrame(patch, frame) {
   if (frame.compressed) {
     decompressFrame(frame);
   }
-  
+
   let divs = Object.entries(patch.divs);
   // console.error(`buildFrame(): divs: ${patch.id} ${divs}`);
-  
+
   for (const [key, value] of divs) {
     // console.log(`buildFrame(): k: ${key}`);
     // console.log(`buildFrame(): v: ${value}`);
@@ -46,7 +46,7 @@ function buildFrame(patch, frame) {
     newFrame.divs[key] = results[0];
     // console.log(`buildFrame(): frame:\`${newFrame.divs[key]}\``);
   }
-  
+
   // console.log(`patch`, patch);
   // console.log(`newframe`, newFrame);
 
@@ -70,8 +70,12 @@ function buildPatch(prevFrame, currentFrame) {
     if (diff.length > 2) {
       dmp.diff_cleanupEfficiency(diff);
     }
-    let patchList = dmp.patch_make(prevFrame.divs[div] || ``, diff);
-    newPatch.divs[div] = dmp.patch_toText(patchList);
+    try {
+      let patchList = dmp.patch_make(prevFrame.divs[div] || ``, diff);
+      newPatch.divs[div] = dmp.patch_toText(patchList);
+    }
+    catch {
+    }
   });
 
   // console.log(`buildPatch(): patch: ${JSON.stringify(newPatch)}`);

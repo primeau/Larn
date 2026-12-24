@@ -36,7 +36,7 @@
     unicode-range: U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524,
                    U+252C, U+2534, U+253C, U+2550, U+2551, U+2554, U+2557, U+255A,
                    U+255D, U+2560, U+2563, U+2566, U+2569, U+256C, U+2570, U+2574-2577, U+256D-256F,
-                   U+2592;
+                   U+2592, U+1F385;
     size-adjust: 93.75%;
     font-display: swap;
 }
@@ -44,6 +44,7 @@
 /* some wall glyphs are too wide, this brings them back to the right size */
 wall,
 ply,
+santa,
 w {
     display: inline-block;
     width: 1ch;
@@ -90,6 +91,11 @@ w {
 /* slight adjust for size & location of player block */
 ply {
     transform: translateY(0.01em) scaleY(0.9);
+}
+
+/* slight adjust for size & location of player block for xmas 'easter' egg */
+santa {
+    transform: translateY(-0.1em) translateX(-0.2em) scale(0.7);
 }
 
 #LARN {
